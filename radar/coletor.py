@@ -93,7 +93,8 @@ def registra(d, parque, itens, m):
 
 
 def drops(serie, leituras):
-    """Drop = voltou após 10+ min esgotada, ou o retorno adiantou 60+ min."""
+    """Drop = voltou após 10+ min esgotada, ou o retorno adiantou 60+ min e o ganho
+    ainda aparece na leitura seguinte (um cancelamento avulso some em minutos)."""
     out = []
     for (m0, v0), (m, v) in zip(serie, serie[1:]):
         antes = [x for x in leituras if x < m]
@@ -102,7 +103,9 @@ def drops(serie, leituras):
         if v0 == -1 and m - m0 >= 10:
             out.append([m, v, 1])
         elif v0 >= 0 and v0 - v >= 60:
-            out.append([m, v, 0])
+            prox = next((x for x in leituras if x > m), None)
+            if prox and 0 <= [w for t, w in serie if t <= prox][-1] <= v0 - 30:
+                out.append([m, v, 0])
     return out
 
 
