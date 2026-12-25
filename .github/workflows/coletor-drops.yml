@@ -1,0 +1,35 @@
+name: Coletor de drops
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['radar/coletor.py', '.github/workflows/coletor-drops.yml']
+permissions:
+  contents: write
+# Uma coleta por vez: a próxima espera na fila e assume quando esta termina.
+concurrency:
+  group: coletor-drops
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir o ramo de dados
+        run: |
+          git config --global user.name 'coletor-drops'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/dados >/dev/null; then
+            git fetch --depth 1 origin dados
+            git worktree add ../dados FETCH_HEAD
+          else
+            git worktree add --detach ../dados
+            cd ../dados
+            git checkout --orphan inicio
+            git rm -rfq .
+          fi
+      - name: Ler os parques a cada 5 minutos
+        run: python3 radar/coletor.py ../dados 110
