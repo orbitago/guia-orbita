@@ -94,23 +94,31 @@ def registra(d, parque, itens, m):
 
 def drops(serie, leituras):
     """Drop = voltou após 10+ min esgotada, ou o retorno adiantou 60+ min e o ganho
-    ainda aparece na leitura seguinte (um cancelamento avulso some em minutos)."""
+    ainda aparece na leitura seguinte (um cancelamento avulso some em minutos).
+    Cada item: [minuto, retorno, 1 voltou | 0 adiantou, minutos que durou, 1 se ainda aberta]."""
+    def durou(m, limite):
+        """Até esgotar de novo ou, se só adiantou, até o retorno voltar ao que era antes."""
+        for t, w in serie:
+            if t > m and (w < 0 or w >= limite):
+                return [t - m, 0]
+        return [leituras[-1] - m, 1]
     out = []
     for (m0, v0), (m, v) in zip(serie, serie[1:]):
         antes = [x for x in leituras if x < m]
         if v < 0 or not antes or m - antes[-1] > 20:   # sem leitura logo antes: horário incerto
             continue
         if v0 == -1 and m - m0 >= 10:
-            out.append([m, v, 1])
+            out.append([m, v, 1, *durou(m, 9999)])
         elif v0 >= 0 and v0 - v >= 60:
             prox = next((x for x in leituras if x > m), None)
             if prox and 0 <= [w for t, w in serie if t <= prox][-1] <= v0 - 30:
-                out.append([m, v, 0])
+                out.append([m, v, 0, *durou(m, v0 - 15)])
     return out
 
 
 def horarios(por_dia, cobertura):
-    """Agrupa os drops por horário (±7 min) e mede em que parte dos dias cada um saiu."""
+    """Agrupa os drops por horário (±7 min) e mede em que parte dos dias cada um saiu.
+    Cada item: [minuto, dias com drop, dias medidos, duração mediana em minutos]."""
     resta = [(dia, x[0]) for dia, xs in por_dia.items() for x in xs]
     out = []
     while resta:
@@ -121,7 +129,8 @@ def horarios(por_dia, cobertura):
         base = [d for d, ls in cobertura.items() if any(c - 20 <= x < c - 7 for x in ls) and any(c + 3 <= x <= c + 20 for x in ls)]
         n, de = len(ds & set(base)), len(base)
         if n >= 3 and n / de >= .3:
-            out.append([c, n, de])
+            tempos = sorted(max(x[3] for x in por_dia[d] if abs(x[0] - c) <= 7) for d in ds & set(base))
+            out.append([c, n, de, tempos[n // 2]])
         resta = [(d, m) for d, m in resta if abs(m - c) > 7]
         if len(ds) < 3:
             break
