@@ -8,38 +8,38 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#130c33);--ink:light-dark(#1c1145,#f3f0ff);--mut:light-dark(#5d5480,#b6acdb);--card:light-dark(#f3f0fc,#21174f);--line:light-dark(#d9d2f0,#3b2e75);--deep:#2b1a7a;--deep2:#1d1159;--y:#ffcb2e;--ok:light-dark(#0b6b46,#6fe0ad);--no:light-dark(#a92744,#ff9db0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.42 Outfit,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1080px;margin:auto;padding-inline:16px}
 h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;background:none}
+button{cursor:pointer;min-height:40px;border:0;background:none}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.sm{font-size:14px;color:var(--mut)}[hidden]{display:none!important}
+.sm{font-size:13px;color:var(--mut)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--deep);color:#fff;padding:22px 0 26px}
+header{background:var(--deep);color:#fff;padding:14px 0 16px}
 header .sm{color:#cfc6f5}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:700;margin:12px 0 14px;text-wrap:balance}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
-.tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;padding:6px 4px;font-size:14px;line-height:1.15;font-weight:500}
+h1{font-size:clamp(23px,5.6vw,34px);line-height:1.05;font-weight:700;margin:6px 0 10px;text-wrap:balance}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;padding:4px;font-size:13px;line-height:1.1;font-weight:500}
 .tabs [aria-pressed=true]{background:var(--y);color:#1c1145;font-weight:700}
 .pn{border:1.5px solid var(--y);border-radius:0 32px 0 0;background:var(--deep2);overflow:hidden}
-.nx{padding:18px 18px 16px;display:grid;gap:14px 28px;align-items:end}
-.nx p{color:#cfc6f5;font-size:15px}
-.nx .big{font-size:clamp(56px,17vw,84px);font-weight:700;line-height:.95;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.nx .big small{font-size:17px;font-weight:500;letter-spacing:0;color:#cfc6f5;margin-left:10px;white-space:nowrap}
-.nx .in{color:var(--y);font-weight:600;font-size:18px}
-.nx ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.nx ul button{color:#fff;background:#38259a;padding:6px 14px;border-radius:0 12px 0 0;font-weight:600;text-align:start;line-height:1.2}
+.nx{padding:12px 14px;display:grid;gap:8px 24px;align-items:end}
+.nx p{color:#cfc6f5;font-size:13px}
+.nx .big{font-size:clamp(40px,11.5vw,56px);font-weight:700;line-height:.95;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nx .big small{font-size:14px;font-weight:500;letter-spacing:0;color:#cfc6f5;margin-left:10px;white-space:nowrap}
+.nx .in{color:var(--y);font-weight:600;font-size:15px}
+.nx ul{list-style:none;padding:0;margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.nx ul button{color:#fff;background:#38259a;min-height:34px;padding:4px 11px;border-radius:0 10px 0 0;font-size:14px;font-weight:600;text-align:start;line-height:1.2}
 .sl{display:flex;overflow-x:auto;scroll-snap-type:x proximity;border-top:1px solid #4a38a5;scrollbar-width:thin;scrollbar-color:#6c59cc transparent;position:relative}
-.sl section{flex:1 0 164px;padding:12px 14px 14px;border-right:1px solid #4a38a5;scroll-snap-align:start}
-.sl h3{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.sl h3+span{font-size:13px;color:#cfc6f5}
+.sl section{flex:1 0 138px;padding:8px 11px 8px;border-right:1px solid #4a38a5;scroll-snap-align:start}
+.sl h3{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}.sl h3+span{font-size:13px;color:#cfc6f5}
 .sl .up{background:var(--y);color:#1c1145}.sl .up h3+span{color:#1c1145}
 .sl .past h3{color:#a99be8}
-.sl button{display:block;width:100%;text-align:start;min-height:44px;padding:5px 0;line-height:1.2;font-size:15px;font-weight:500}
+.sl button{display:block;width:100%;text-align:start;min-height:36px;padding:3px 0;line-height:1.15;font-size:13.5px;font-weight:500}
 .sl em{display:block;font-style:normal;font-size:13px;color:#cfc6f5;font-weight:400}.sl .up em{color:#1c1145}.sl em.y{color:#7ff0ba;font-weight:600}
-@media(min-width:760px){.nx{grid-template-columns:auto minmax(0,1fr)}.tabs button{font-size:16px}}
+@media(min-width:760px){.nx{grid-template-columns:auto minmax(0,1fr)}.tabs button{font-size:14px}}
 </style>
 <header><div class="w">
 <div class="top"><b>Órbita</b><span class="sm" id="clock"></span></div>
@@ -49,54 +49,54 @@ h1{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:700;margin:12px 0
 <p class="sm" style="margin-top:8px">Horário de Orlando. Deslize para ver o dia todo.</p>
 </div></header>
 <style>
-.bar{display:flex;gap:8px;margin:20px 0 10px;flex-wrap:wrap}
-.find{flex:1 1 240px;position:relative}
-.find svg{position:absolute;left:14px;top:14px;width:20px}
-#q{width:100%;height:48px;padding:0 14px 0 44px;border:2px solid var(--line);border-radius:0 16px 0 0;background:var(--bg);font-size:16px}
-.btn{background:var(--card);border-radius:0 14px 0 0;padding:0 16px;font-weight:600;font-size:15px}
+.bar{display:flex;gap:6px;margin:12px 0 8px}.bar .btn{padding:0 10px;font-size:13px;white-space:nowrap;flex:none}
+.find{flex:1 1 130px;position:relative}
+.find svg{position:absolute;left:12px;top:12px;width:18px}
+#q{width:100%;height:42px;padding:0 12px 0 38px;border:2px solid var(--line);border-radius:0 16px 0 0;background:var(--bg);font-size:16px}
+.btn{background:var(--card);border-radius:0 14px 0 0;padding:0 13px;font-weight:600;font-size:14px}
 .btn[aria-pressed=true],.btn.pri{background:var(--y);color:#1c1145}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);padding:12px 0;margin-bottom:14px}
-.sum b{display:block;font-size:26px;line-height:1.1}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.c{background:var(--card);border-radius:0 24px 0 0;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
-.c h3{font-size:18px;line-height:1.2;font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid var(--line);padding:7px 0;margin-bottom:8px}
+.sum b{display:block;font-size:20px;line-height:1.1}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.c{background:var(--card);border-radius:0 18px 0 0;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.c h3{font-size:16px;line-height:1.2;font-weight:600}
 .c .hd{display:flex;gap:8px;justify-content:space-between;align-items:start}
 .star{width:44px;margin:-10px -10px -6px 0;flex:none}.star svg{width:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8}
 .star[aria-pressed=true] svg{fill:var(--y);stroke:#b98a00}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border:1.5px solid var(--line);padding:2px 9px;border-radius:0 9px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{border:1.5px solid var(--line);padding:1px 7px;font-size:14px;border-radius:0 7px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
 .chips .n{background:var(--y);color:#1c1145;border-color:var(--y)}.chips .p{opacity:.6}
 .st{font-weight:600}.st.ok{color:var(--ok)}.st.no{color:var(--no)}
-.c .btn{background:var(--deep);color:#fff;align-self:start;margin-top:auto}
+.c .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.c .ft p{font-size:14px;line-height:1.3}.c .btn{background:var(--deep);color:#fff;flex:none;min-height:36px;font-size:13px}
 </style>
 <main class="w">
-<div class="bar"><label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg><input id="q" type="search" placeholder="Buscar atração nos 4 parques" aria-label="Buscar atração"></label>
+<div class="bar"><label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg><input id="q" type="search" placeholder="Buscar atração" aria-label="Buscar atração"></label>
 <button class="btn" id="onlyD">Só com drop</button><button class="btn" id="onlyF">Favoritas</button></div>
 <div class="sum" id="sum"></div>
 <p class="sm" id="read" style="margin-bottom:12px"></p>
 <div class="grid" id="grid"></div>
 <style>
-.foot{margin:32px 0 48px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.foot h2{font-size:22px;margin-bottom:6px}.foot a,dialog a{color:inherit;font-weight:600}
+.foot{margin:20px 0 32px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.foot h2{font-size:17px;margin-bottom:3px}.foot a,dialog a{color:inherit;font-weight:600}
 .foot .btn{margin-top:10px}
 dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:88dvh;background:var(--bg);color:var(--ink);border-radius:0 32px 0 0;margin:auto auto 0}
 @media(min-width:700px){dialog{margin:auto}}
 dialog::backdrop{background:#0d0630b0}
-.dh{background:var(--deep);color:#fff;padding:18px 18px 16px;display:flex;justify-content:space-between;gap:10px}
-.dh .btn{flex:none}.dh .sm{color:#cfc6f5}.dh h2{font-size:24px;line-height:1.15}
-.db{padding:16px 18px 24px;display:grid;gap:16px}.db h3{font-size:17px}
-.dr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
-.dr b{font-size:19px;font-variant-numeric:tabular-nums}
+.dh{background:var(--deep);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}
+.dh .btn{flex:none}.dh .sm{color:#cfc6f5}.dh h2{font-size:19px;line-height:1.15}
+.db{padding:12px 14px 20px;display:grid;gap:12px}.db h3{font-size:15px}
+.dr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}
+.dr b{font-size:16px;font-variant-numeric:tabular-nums}
 .hm{width:100%;display:block}
-.leg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}.leg i{height:12px;flex:0 1 110px;background:linear-gradient(90deg,#d5e34a,#62c56a,#2a9c8e,#3d6a99,#5b2a75)}
+.leg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);flex-wrap:wrap}.leg i{height:12px;flex:0 1 110px;background:linear-gradient(90deg,#d5e34a,#62c56a,#2a9c8e,#3d6a99,#5b2a75)}
 .meter{height:8px;background:var(--line);margin-top:4px;max-width:240px}.meter i{display:block;height:100%;background:var(--ok)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--y);color:#1c1145;padding:10px 18px;font-weight:600;border-radius:0 14px 0 0;z-index:9}
 ul{margin:0;padding-left:20px}
 </style>
 <style>
-.tips{background:var(--deep);color:#fff;margin:36px calc(50% - 50vw) 0;padding:28px 0 30px}.tips a{color:#fff}
-.tips h2{font-size:28px;line-height:1.1;margin-bottom:16px}.tips .w>div{display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.tips h3{font-size:18px;color:var(--y);line-height:1.25;margin-bottom:3px}.tips .sm{color:#cfc6f5}
+.tips{background:var(--deep);color:#fff;margin:22px calc(50% - 50vw) 0;padding:18px 0 20px}.tips a{color:#fff}
+.tips h2{font-size:21px;line-height:1.1;margin-bottom:10px}.tips p,.foot p{font-size:14px}.tips .w>div{display:grid;gap:11px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.tips h3{font-size:15px;color:var(--y);line-height:1.25;margin-bottom:3px}.tips .sm{color:#cfc6f5}
 </style>
 <section class="tips"><div class="w"><h2>Como pegar um drop</h2><div>
 <div><h3>Fique com o app aberto no minuto certo</h3><p>A vaga costuma surgir de 15 a 30 segundos depois do horário. <a href="https://www.kennythepirate.com/2026/04/10/tips-to-maximize-your-disney-world-lightning-lanes/">KennythePirate</a></p></div>
@@ -203,14 +203,14 @@ function head(){const n=now();$('clock').textContent=`Orlando ${hm(n.m)} · Bras
 const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(today(r).some(x=>Math.abs(x[0]-5-t)<=8))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t&&m<=t+12))return's';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+8).pop();return a&&a[1]>=0?'v':'n'};
 function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('aria-pressed',S.d);$('onlyF').setAttribute('aria-pressed',S.f);
  const rs=R.filter(r=>r.p===S.p),lv=rs.filter(last),out=lv.filter(r=>last(r).v[0]===-1).length,td=rs.reduce((a,r)=>a+today(r).length,0);
- $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos no dia'],[lv.length?out+' de '+lv.length:'–','esgotadas na leitura'],[D?.hoje===n.day?td:'–','voltas vistas hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
+ $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos'],[lv.length?out+' de '+lv.length:'–','esgotadas'],[D?.hoje===n.day?td:'–','voltas hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
  const m=D?.leitura?.[S.p];$('read').textContent=m!=null?`${P[S.p]}: leitura ${D.hoje===n.day?'de hoje':'de '+dm(D.hoje)} às ${hm(m)} de Orlando. ${D.dias.length} ${D.dias.length===1?'dia':'dias'} no histórico.`+(D.hoje===n.day&&n.m-m>20?' O coletor está atrasado.':''):ready?'Ainda sem leitura do coletor.':'Carregando…';
  $('grid').innerHTML=L.map(r=>{const c=state(r),k=r.med.length&&r.dias>=7?Math.max(...r.med.map(x=>x.pc)):0,td=today(r),nx=r.d.find(t=>mins(t)>=n.m);return`<article class="c"><div class="hd"><div><h3>${E(r.n)}</h3><span class="sm">${q?P[r.p]+' · ':''}${r.t==='S'?'Single Pass':'Multi Pass'}</span></div><button class="star" data-f="${r.id}" aria-pressed="${fav.includes(r.id)}" aria-label="Favoritar ${E(r.n)}">${star}</button></div>
  ${r.d.length?`<div class="chips">${r.d.map(t=>`<span class="${t===nx?'n':mins(t)<n.m?'p':''}">${T(t)}</span>`).join('')}</div>`:'<p class="sm">'+(r.dias>=7?'Sem drop em horário fixo':'Sem horário de drop conhecido ainda')+'</p>'}
- <p><span class="st ${c[0]}">${c[1]}</span>${k?` · melhor taxa ${k}%`:''}${td.length?`<br>Hoje: ${td.map(x=>hm(x[0]-5)).join(', ')}`:''}</p><button class="btn" data-o="${r.id}">Ver como foi</button></article>`}).join('')||'<p>Nada encontrado. Tente parte do nome em inglês ou desligue os filtros.</p>'}
+ <div class="ft"><p><span class="st ${c[0]}">${c[1]}</span>${k?` · melhor taxa ${k}%`:''}${td.length?`<br>Hoje: ${td.map(x=>hm(x[0]-5)).join(', ')}`:''}</p><button class="btn" data-o="${r.id}">Ver como foi</button></div></article>`}).join('')||'<p>Nada encontrado. Tente parte do nome em inglês ou desligue os filtros.</p>'}
 function det(){const r=R.find(r=>r.id===S.open),d=$('dlg');if(!r){if(d.open)d.close();return}const c=state(r),l=last(r),td=today(r),pos=d.scrollTop;
  d.innerHTML=`<div class="dh"><div><h2 id="dt">${E(r.n)}</h2><span class="sm">${P[r.p]} · ${r.t==='S'?'Single Pass':'Multi Pass'}</span></div><button class="btn" data-x style="background:var(--deep2);color:#fff">Fechar</button></div><div class="db">
- <div><p class="st ${c[0]}" style="font-size:20px">${c[1]}</p>${l?`<p class="sm">Leitura de ${dm(l.at.day)} às ${hm(l.at.m)}${l.v[1]!=null?`, fila comum de ${E(l.v[1])} min`:''}</p>`:''}</div>
+ <div><p class="st ${c[0]}" style="font-size:17px">${c[1]}</p>${l?`<p class="sm">Leitura de ${dm(l.at.day)} às ${hm(l.at.m)}${l.v[1]!=null?`, fila comum de ${E(l.v[1])} min`:''}</p>`:''}</div>
  <div><h3>Voltas de hoje</h3>${td.length?`<ul>${td.map(([m,v,b])=>`<li>Entre ${hm(m-5)} e ${hm(m)}: ${b?'voltou':'adiantou'}, retorno às ${hm(v)}</li>`).join('')}</ul>`:'<p class="sm">Nenhuma vista até agora.</p>'}</div>
  <div><h3>Taxa por horário</h3>${r.med.length?r.med.map(x=>`<div class="dr"><div><b>${x.t}</b><div class="sm">${br(x.t)} Brasil</div></div><div>${x.pc}% <span class="sm">(${x.n} de ${x.de} dias)</span><div class="meter"><i style="width:${x.pc}%"></i></div></div></div>`).join(''):`<p class="sm">${r.dias>=7?'Nenhum horário se repetiu em pelo menos 30% dos dias.':`Histórico em formação: ${r.dias} ${r.dias===1?'dia completo':'dias completos'}. A taxa aparece a partir de 3 dias com drop no mesmo horário.`}</p>`}${r.dias<7&&r.pub.length?`<p style="margin-top:8px">Horários publicados: ${r.pub.map(T).join(', ')}.</p>`:''}</div>
  ${r.o?`<p>${E(r.o)}</p>`:''}
@@ -220,13 +220,13 @@ function det(){const r=R.find(r=>r.id===S.open),d=$('dlg');if(!r){if(d.open)d.cl
 const get=async(f,k)=>{const x=await fetch(RAW+f+'?t='+k);if(!x.ok)throw 0;return x.json()};
 const mix=(v)=>{const C=[[213,227,74],[98,197,106],[42,156,142],[61,106,153],[91,42,117]],x=Math.max(0,Math.min(3.999,(v-540)/195)),i=Math.floor(x),f=x-i;return`rgb(${C[i].map((a,j)=>Math.round(a+(C[i+1][j]-a)*f))})`};
 async function heat(r){const L=(D?.dias||[]).slice(-21).reverse();
- const draw=()=>{const c=$('hm');if(!c||S.open!==r.id)return;const w=c.clientWidth,h=24+L.length*20,q=devicePixelRatio||1,g=c.getContext('2d'),A=360,B=1440,x0=48,cs=getComputedStyle(document.body);
-  c.width=w*q;c.height=h*q;c.style.height=h+'px';g.scale(q,q);g.font='13px Outfit,sans-serif';g.textBaseline='middle';const X=m=>x0+(m-A)/(B-A)*(w-x0);
+ const draw=()=>{const c=$('hm');if(!c||S.open!==r.id)return;const w=c.clientWidth,h=24+L.length*17,q=devicePixelRatio||1,g=c.getContext('2d'),A=360,B=1440,x0=48,cs=getComputedStyle(document.body);
+  c.width=w*q;c.height=h*q;c.style.height=h+'px';g.scale(q,q);g.font='12px Outfit,sans-serif';g.textBaseline='middle';const X=m=>x0+(m-A)/(B-A)*(w-x0);
   g.fillStyle=cs.color;g.textAlign='center';for(const k of[8,12,16,20])g.fillText(k+'h',X(k*60),9);g.textAlign='left';
-  L.forEach((d,i)=>{const y=22+i*20,f=days[d];g.fillStyle=cs.color;g.fillText(dm(d),0,y+9);if(!f)return;const ser=f.rides[r.id]||[],ls=f.leituras[r.p]||[];
-   g.fillStyle='#8886';g.fillRect(x0,y,w-x0,17);let j=-1;ls.forEach((m,n)=>{while(ser[j+1]&&ser[j+1][0]<=m)j++;const e=Math.min(ls[n+1]??m+5,m+15),v=j<0?-2:ser[j][1],a=X(Math.max(A,m)),b=X(Math.min(B,e));if(b<=a)return;
-    if(v===-1){g.fillStyle=cs.backgroundColor;g.fillRect(a,y,b-a+.4,17)}else if(v>=0){g.fillStyle=mix(v);g.fillRect(a,y,b-a+.4,17)}});
-   g.strokeStyle='#8885';g.strokeRect(x0+.5,y+.5,w-x0-1,16)})};
+  L.forEach((d,i)=>{const y=22+i*17,f=days[d];g.fillStyle=cs.color;g.fillText(dm(d),0,y+7);if(!f)return;const ser=f.rides[r.id]||[],ls=f.leituras[r.p]||[];
+   g.fillStyle='#8886';g.fillRect(x0,y,w-x0,14);let j=-1;ls.forEach((m,n)=>{while(ser[j+1]&&ser[j+1][0]<=m)j++;const e=Math.min(ls[n+1]??m+5,m+15),v=j<0?-2:ser[j][1],a=X(Math.max(A,m)),b=X(Math.min(B,e));if(b<=a)return;
+    if(v===-1){g.fillStyle=cs.backgroundColor;g.fillRect(a,y,b-a+.4,14)}else if(v>=0){g.fillStyle=mix(v);g.fillRect(a,y,b-a+.4,14)}});
+   g.strokeStyle='#8885';g.strokeRect(x0+.5,y+.5,w-x0-1,13)})};
  draw();await Promise.all(L.filter(d=>!days[d]).map(async d=>{try{days[d]=await get(d+'.json',d===D.hoje?Math.floor(Date.now()/3e5):1)}catch{}}));draw()}
 const all=()=>{head();body();if(S.open)det()};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===$('dlg')){$('dlg').close();return}if(!b)return;const A=b.dataset;
