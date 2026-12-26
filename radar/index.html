@@ -17,36 +17,35 @@ button{cursor:pointer;min-height:40px;border:0;background:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--deep);color:#fff;padding:14px 0 16px}
+header{background:var(--deep);color:#fff;padding:9px 0 10px}
 header .sm{color:#cfc6f5}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-h1{font-size:clamp(23px,5.6vw,34px);line-height:1.05;font-weight:700;margin:6px 0 10px;text-wrap:balance}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
-.tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;padding:4px;font-size:13px;line-height:1.1;font-weight:500}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+h1{font-size:clamp(17px,4.7vw,24px);line-height:1.1;font-weight:700;display:flex;align-items:center;gap:8px}
+h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}h1 svg{width:26px;height:26px;flex:none}h1 .sw{transform-origin:12px 12px;animation:sw 4s linear infinite}@keyframes sw{to{transform:rotate(360deg)}}
+.top .sm{text-align:right;font-size:13px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;min-height:36px;padding:3px;font-size:13px;line-height:1.05;font-weight:500}
 .tabs [aria-pressed=true]{background:var(--y);color:#1c1145;font-weight:700}
-.pn{border:1.5px solid var(--y);border-radius:0 32px 0 0;background:var(--deep2);overflow:hidden}
-.nx{padding:12px 14px;display:grid;gap:8px 24px;align-items:end}
-.nx p{color:#cfc6f5;font-size:13px}
-.nx .big{font-size:clamp(40px,11.5vw,56px);font-weight:700;line-height:.95;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.nx .big small{font-size:14px;font-weight:500;letter-spacing:0;color:#cfc6f5;margin-left:10px;white-space:nowrap}
-.nx .in{color:var(--y);font-weight:600;font-size:15px}
-.nx ul{list-style:none;padding:0;margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
-.nx ul button{color:#fff;background:#38259a;min-height:34px;padding:4px 11px;border-radius:0 10px 0 0;font-size:14px;font-weight:600;text-align:start;line-height:1.2}
-.sl{display:flex;overflow-x:auto;scroll-snap-type:x proximity;border-top:1px solid #4a38a5;scrollbar-width:thin;scrollbar-color:#6c59cc transparent;position:relative}
-.sl section{flex:1 0 138px;padding:8px 11px 8px;border-right:1px solid #4a38a5;scroll-snap-align:start}
-.sl h3{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}.sl h3+span{font-size:13px;color:#cfc6f5}
-.sl .up{background:var(--y);color:#1c1145}.sl .up h3+span{color:#1c1145}
-.sl .past h3{color:#a99be8}
-.sl button{display:block;width:100%;text-align:start;min-height:36px;padding:3px 0;line-height:1.15;font-size:13.5px;font-weight:500}
-.sl em{display:block;font-style:normal;font-size:13px;color:#cfc6f5;font-weight:400}.sl .up em{color:#1c1145}.sl em.y{color:#7ff0ba;font-weight:600}
-@media(min-width:760px){.nx{grid-template-columns:auto minmax(0,1fr)}.tabs button{font-size:14px}}
+.pn{border:1.5px solid var(--y);border-radius:0 22px 0 0;background:var(--deep2);overflow:hidden}
+.nx{display:flex;align-items:baseline;gap:0 8px;padding:8px 14px 0;flex-wrap:wrap}
+.nx b{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.nx span{font-size:13px;color:#cfc6f5}.nx .in{margin-left:auto;color:var(--y);font-weight:600;font-size:14px}
+.sl{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px}.sl::-webkit-scrollbar{display:none}
+.sl button{flex:1 0 51px;height:48px;position:relative;padding:25px 0 0;font-size:13px;line-height:1;color:#cfc6f5;font-variant-numeric:tabular-nums}
+.sl button+button::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:linear-gradient(90deg,var(--y) var(--f),#4a38a5 var(--f))}
+.sl i{position:absolute;z-index:1;top:8px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--deep2);border:2.5px solid var(--y)}
+.sl .past i{border-color:#8171d6;background:#8171d6}.sl .y i{border-color:#7ff0ba;background:#7ff0ba}
+.sl .up i{background:var(--y);box-shadow:0 0 0 4px #ffcb2e40}.sl .up{color:var(--y);font-weight:700}
+.sl [aria-pressed=true]{color:#fff;font-weight:700}.sl [aria-pressed=true]::after{content:"";position:absolute;bottom:1px;left:50%;width:26px;margin-left:-13px;height:2px;background:#fff}
+.sl u{position:absolute;z-index:2;top:6px;width:3px;height:17px;margin-left:-1.5px;background:#fff;border-radius:2px}
+.rd{display:flex;flex-wrap:wrap;gap:5px;padding:7px 14px 10px;border-top:1px solid #38259a;margin-top:3px}
+.rd button{background:#38259a;color:#fff;min-height:32px;padding:3px 10px;border-radius:0 9px 0 0;font-size:13.5px;font-weight:600;line-height:1.15;text-align:start}
+.rd em{font-style:normal;font-weight:400;color:#cfc6f5;margin-left:6px;white-space:nowrap}.rd em.y{color:#7ff0ba;font-weight:600}
+@media(min-width:760px){.tabs button{font-size:14px}}
 </style>
 <header><div class="w">
-<div class="top"><b>Órbita</b><span class="sm" id="clock"></span></div>
-<h1>Radar de drops Disney</h1>
+<div class="top"><h1><svg viewBox="0 0 24 24" fill="none" stroke="#ffcb2e" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5" opacity=".6"/><g class="sw"><path d="M12 12V2A10 10 0 0 1 20.700 7z" fill="#ffcb2e" fill-opacity=".35" stroke="none"/><path d="M12 12V2"/></g><circle cx="16.500" cy="15" r="1.500" fill="#fff" stroke="none"/></svg><span>Radar de drops Disney<small>Órbita</small></span></h1><span class="sm" id="clock"></span></div>
 <div class="tabs" id="tabs"></div>
-<div class="pn"><div class="nx" id="next"></div><div class="sl" id="tl" tabindex="0" aria-label="Drops previstos para hoje"></div></div>
-<p class="sm" style="margin-top:8px">Horário de Orlando. Deslize para ver o dia todo.</p>
+<div class="pn"><div class="nx" id="next"></div><div class="sl" id="tl" role="group" aria-label="Linha do tempo dos drops de hoje, no horário de Orlando"></div><div class="rd" id="rd"></div></div>
 </div></header>
 <style>
 .bar{display:flex;gap:6px;margin:12px 0 8px}.bar .btn{padding:0 10px;font-size:13px;white-space:nowrap;flex:none}
@@ -192,15 +191,16 @@ const use=()=>{for(const[id,[p,n,t]]of Object.entries(D.extras||{}))if(P[p]&&!R.
  for(const r of R){const x=D.rides?.[r.id];r.dias=x?.dias||0;r.med=(x?.horas||[]).map(([m,n,de])=>({t:hm(m-5),n,de,pc:Math.round(n/de*100)}));r.d=r.dias>=7?r.med.map(x=>x.t):r.pub;if(r.dias>=7)r.o=''}};
 const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.p]).includes(q):r.p===S.p)&&(!S.d||r.d.length)&&(!S.f||fav.includes(r.id))).sort((a,b)=>(b.t==='S')-(a.t==='S')||norm(a.n).localeCompare(norm(b.n)))};
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9z"/></svg>';
-function head(){const n=now();$('clock').textContent=`Orlando ${hm(n.m)} · Brasil ${hm(n.m+off())}`;
+function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br>Brasil ${hm(n.m+off())}`;
  $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.p}">${v}</button>`).join('');
  const rs=R.filter(r=>r.p===S.p&&r.d.length),by={};for(const[t,r]of rs.flatMap(r=>r.d.map(t=>[mins(t),r])).sort((a,b)=>b[0]%5-a[0]%5)){const k=Object.keys(by).find(k=>Math.abs(k-t)<=4)??t;(by[k]??=[]).push({r,t})}
- const ts=Object.keys(by).map(Number).sort((a,b)=>a-b),nx=ts.find(t=>t>=n.m),w=nx-n.m,seen=ts.filter(t=>t<n.m).flatMap(t=>by[t].map(x=>hit(x.r,x.t)));
- const list=t=>`<ul>${by[t].map(({r})=>`<li><button data-o="${r.id}">${E(r.n)}</button></li>`).join('')}</ul>`,time=t=>`<div class="big">${hm(t)}<small>${hm(t+off())} no Brasil</small></div>`;
- $('next').innerHTML=!ts.length?'<p>Nenhum horário de drop conhecido para este parque ainda.</p>':nx!=null?`<div><p>Próximo drop em ${P[S.p]}</p>${time(nx)}</div><div><p class="in">${w>59?`Faltam ${Math.floor(w/60)}h${pad(w%60)}`:w>1?`Faltam ${w} minutos`:'É agora'}</p>${list(nx)}</div>`
-  :`<div><p>Acabou por hoje. O primeiro de amanhã:</p>${time(ts[0])}</div><div><p class="in">Previstos que saíram hoje: ${seen.filter(x=>x==='y').length}</p>${list(ts[0])}</div>`;
- const h=ts.map(t=>`<section class="${t===nx?'up':t<n.m?'past':''}"><h3>${hm(t)}</h3><span>${hm(t+off())} Brasil</span>${by[t].map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n)}${x?`<em class="${x}">${{y:'Saiu',v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>Taxa ${c.pc}%</em>`:''}</button>`}).join('')}</section>`).join(''),el=$('tl');
- if(head.h!==h){const same=head.p===S.p+nx,x=el.scrollLeft;el.innerHTML=h;head.h=h;const u=el.querySelector('.up');el.scrollLeft=same?x:u?u.offsetLeft:el.scrollWidth;head.p=S.p+nx}}
+ const ts=Object.keys(by).map(Number).sort((a,b)=>a-b),i=ts.findIndex(t=>t>=n.m),nx=ts[i],el=$('tl');
+ if(head.k!==S.p+nx){head.k=S.p+nx;S.sel=null;head.go=true}
+ const t=ts.includes(S.sel)?S.sel:nx??ts.at(-1),w=t-n.m;
+ $('next').innerHTML=t==null?'<span>Nenhum horário de drop conhecido para este parque ainda.</span>':`<b>${hm(t)}</b><span>${hm(t+off())} no Brasil</span><span class="in">${nx==null&&S.sel==null?`Próximo: amanhã, ${hm(ts[0])}`:w<0?'Já passou':w>59?`Faltam ${Math.floor(w/60)}h${pad(w%60)}`:w>1?`Faltam ${w} min`:'É agora'}</span>`;
+ el.innerHTML=ts.map((x,j)=>{const f=j===i&&j?Math.round((n.m-ts[j-1])/(x-ts[j-1])*100):x<n.m?100:0,ok=x<n.m&&by[x].some(o=>hit(o.r,o.t)==='y');return`<button data-t="${x}" class="${j===i?'up':x<n.m?'past':''}${ok?' y':''}" aria-pressed="${x===t}" aria-label="${hm(x)}${ok?', saiu':''}" style="--f:${f}%">${j===i&&j?`<u style="left:${f-50}%"></u>`:''}<i></i>${hm(x)}</button>`}).join('');
+ if(head.go){head.go=false;const u=el.querySelector('[aria-pressed=true]');if(u)el.scrollLeft=u.offsetLeft-el.clientWidth/2+u.offsetWidth/2}
+ $('rd').innerHTML=(by[t]||[]).map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n.replace(/^(Star Wars|Millennium Falcon|Guardians of the Galaxy): /,''))}${x?`<em class="${x}">${{y:'Saiu',v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>${c.pc}%</em>`:''}</button>`}).join('')}
 // o previsto se confirmou? y saiu, v já havia vaga, n não visto, s sem leitura no horário
 const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(today(r).some(x=>Math.abs(x[0]-5-t)<=8))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t&&m<=t+12))return's';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+8).pop();return a&&a[1]>=0?'v':'n'};
 function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('aria-pressed',S.d);$('onlyF').setAttribute('aria-pressed',S.f);
@@ -235,6 +235,7 @@ async function heat(r){const L=(D?.dias||[]).slice(-21).reverse();
 const all=()=>{head();body();if(S.open)det()};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===$('dlg')){$('dlg').close();return}if(!b)return;const A=b.dataset;
  if(A.p){S.p=A.p;S.q=$('q').value='';keep();all()}
+ else if(A.t){S.sel=+A.t;head()}
  else if(A.o){S.open=A.o;det()}
  else if(A.f){fav=fav.includes(A.f)?fav.filter(x=>x!==A.f):[...fav,A.f];keep();body()}
  else if('x'in A)$('dlg').close();
