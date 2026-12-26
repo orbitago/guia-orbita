@@ -113,7 +113,7 @@ ul{margin:0;padding-left:20px}
 <div><h3>Slinky: espere a tarde</h3><p>Antes das 13h quase não há vaga do dia. Não gaste a manhã atualizando. <a href="https://www.disboards.com/threads/lightning-lanes-available-tomorrow-and-still-unsure.3975043/">DISboards</a></p></div>
 </div></div></section>
 <section class="foot">
-<div><h2>Como a taxa é medida</h2><p>Um coletor lê os quatro parques a cada 5 minutos. Conta como drop quando uma atração esgotada há 10 minutos ou mais volta, ou quando o retorno oferecido adianta 1 hora ou mais e o ganho se mantém na leitura seguinte. A taxa é a parte dos dias em que isso aconteceu naquele horário, nos últimos 30 dias.</p></div>
+<div><h2>Como a taxa é medida</h2><p>Um coletor lê os quatro parques a cada 5 minutos, mas a fonte pode mostrar a vaga até uns 15 minutos depois de ela sair. No minuto do drop, confie no app da Disney. Conta como drop quando uma atração esgotada há 10 minutos ou mais volta, ou quando o retorno oferecido adianta 1 hora ou mais e o ganho se mantém na leitura seguinte. A taxa é a parte dos dias em que isso aconteceu naquele horário, nos últimos 30 dias.</p></div>
 <div><h2>Forte ou fraco</h2><p>A força mostra quanto tempo a vaga ficou aberta. <span id="lg3"></span> <b>Forte</b>: 30 minutos ou mais. <span id="lg2"></span> <b>Médio</b>: de 15 a 25. <span id="lg1"></span> <b>Fraco</b>: até 10, muitas vezes só cancelamento. A Disney não divulga quantas vagas solta, então a força indica a chance de conseguir, não a quantidade.</p></div>
 <div><h2>Mandar para o cliente</h2><p>Copia os horários do parque aberto em texto, prontos para o WhatsApp. Se houver favoritas nesse parque, vão só elas.</p><button class="btn pri" id="wpp">Copiar plano do parque</button></div>
 <div><h2>De onde vem</h2><p>Disponibilidade e taxa: coleta própria na API pública <a href="https://themeparks.wiki">ThemeParks.wiki</a>. Até uma atração ter 7 dias de coleta, os horários são os publicados pelo <a href="https://www.kennythepirate.com/2026/04/10/tips-to-maximize-your-disney-world-lightning-lanes/">KennythePirate</a> em abril de 2026; Seven Dwarfs vem do <a href="https://blogmickey.com/2025/09/lightning-lane-pass-refill-times-walt-disney-world/">Blog Mickey</a>, set/2025. São estimativas: lotação, clima ou parada podem cancelar um drop. Outra referência: <a href="https://www.thrill-data.com/lightning-lane/wdw/popup">Thrill-Data</a>. Sem vínculo com a Disney.</p></div>
@@ -194,7 +194,11 @@ const state=r=>{const l=last(r);if(!l)return['','Sem leitura'];const[a,,c]=l.v;
  let x=a>=0?['ok','Retorno às '+hm(a)]:a===-1?['no','Esgotado']:['','Sem informação'];if(c==='DOWN')x=[x[0],x[1]+' (atração parada)'];return x};
 const today=r=>D?.hoje===now().day?(D.rides?.[r.id]?.hoje||[]):[];
 const use=()=>{for(const[id,[p,n,t]]of Object.entries(D.extras||{}))if(P[p]&&!R.some(r=>r.id===id))R.push({id,p,n,t,o:'',pub:[],d:[],med:[]});
- for(const r of R){const x=D.rides?.[r.id];r.dias=x?.dias||0;r.med=(x?.horas||[]).map(([m,n,de,dur])=>({t:hm(m-5),n,de,dur,pc:Math.round(n/de*100)}));r.d=r.dias>=7?r.med.map(x=>x.t):r.pub;if(r.dias>=7)r.o=''}};
+ for(const r of R){const x=D.rides?.[r.id];r.dias=x?.dias||0;r.med=(x?.horas||[]).map(([m,n,de,dur])=>({t:hm(m-5),n,de,dur,pc:Math.round(n/de*100)}));
+  // a API mostra a vaga até uns 15 min depois: se há horário publicado logo antes, vale o publicado
+  for(const x of r.med){const p=r.pub.find(p=>{const d=mins(x.t)-mins(p);return d>=-4&&d<=13});if(p)x.t=T(p)}
+  r.med=r.med.sort((a,b)=>b.n-a.n).filter((x,i,a)=>a.findIndex(y=>y.t===x.t)===i).sort((a,b)=>mins(a.t)-mins(b.t));
+  r.d=r.dias>=7?r.med.map(x=>x.t):r.pub;if(r.dias>=7)r.o=''}};
 const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.p]).includes(q):r.p===S.p)&&(!S.d||r.d.length)&&(!S.f||fav.includes(r.id))).sort((a,b)=>(b.t==='S')-(a.t==='S')||norm(a.n).localeCompare(norm(b.n)))};
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9z"/></svg>';
 function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br>Brasil ${hm(n.m+off())}`;
@@ -207,7 +211,7 @@ function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br
  const best=x=>{const d=by[x].map(o=>x<n.m?ev(o.r,o.t)?.[3]:tip(o.r,hm(o.t))).filter(d=>d!=null);return d.length?Math.max(...d):null};
  el.innerHTML=ts.map((x,j)=>{const f=j===i&&j?Math.round((n.m-ts[j-1])/(x-ts[j-1])*100):x<n.m?100:0,ok=x<n.m&&by[x].some(o=>hit(o.r,o.t)==='y');return`<button data-t="${x}" class="${j===i?'up':x<n.m?'past':''}${ok?' y':''}" aria-pressed="${x===t}" aria-label="${hm(x)}${ok?', saiu':''}" style="--f:${f}%">${j===i&&j?`<u style="left:${f-50}%"></u>`:''}<i></i>${hm(x)}${bars(best(x))}</button>`}).join('');
  if(head.go){head.go=false;const u=el.querySelector('[aria-pressed=true]');if(u)el.scrollLeft=u.offsetLeft-el.clientWidth/2+u.offsetWidth/2}
- $('rd').innerHTML=(by[t]||[]).map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n.replace(/^(Star Wars|Millennium Falcon|Guardians of the Galaxy): /,''))}${x==='y'?`<em class="y">${bars(ev(r,q)[3])} ${force(ev(r,q)[3],ev(r,q)[4])||'Saiu'}</em>`:x?`<em>${{v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>${bars(c.dur)} ${c.pc}%</em>`:t>=n.m&&tip(r,hm(q))?`<em class="y">${bars(tip(r,hm(q)))} ${FN[lv(tip(r,hm(q)))]}</em>`:''}</button>`}).join('')}
+ $('rd').innerHTML=(by[t]||[]).map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n.replace(/^(Star Wars|Millennium Falcon|Guardians of the Galaxy): /,''))}${x==='y'?`<em class="y">${bars(ev(r,q)[3])} ${force(ev(r,q)[3],ev(r,q)[4])||'Saiu'}</em>`:x?`<em>${{v:'Já tinha vaga',n:'Não visto',s:'Sem leitura',e:'Aguardando leitura'}[x]}</em>`:c?`<em>${bars(c.dur)} ${c.pc}%</em>`:t>=n.m&&tip(r,hm(q))?`<em class="y">${bars(tip(r,hm(q)))} ${FN[lv(tip(r,hm(q)))]}</em>`:''}</button>`}).join('')}
 // o previsto se confirmou? y saiu, v já havia vaga, n não visto, s sem leitura no horário
 // força = quanto tempo a vaga durou: 3 forte (30+ min), 2 médio (15 a 25), 1 fraco (até 10)
 const lv=d=>d>=30?3:d>=15?2:1,FN=['','Fraco','Médio','Forte'];
@@ -219,8 +223,8 @@ const tip=(r,t)=>r.med.find(m=>m.t===t)?.dur??MAO[r.id]?.[t];
 // ícone do horário: o que aconteceu hoje, se já passou; senão, a força típica do histórico
 const ic=(r,t)=>mins(t)<now().m?bars(ev(r,mins(t))?.[3]):bars(tip(r,t));
 const force=(d,open)=>d==null?'':open&&d<30?'Ainda aberta':FN[lv(d)];
-const ev=(r,t)=>today(r).filter(x=>Math.abs(x[0]-5-t)<=8).sort((a,b)=>(b[3]||0)-(a[3]||0))[0];
-const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(ev(r,t))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t&&m<=t+12))return's';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+8).pop();return a&&a[1]>=0?'v':'n'};
+const ev=(r,t)=>today(r).filter(x=>x[0]-5-t>=-8&&x[0]-5-t<=13).sort((a,b)=>(b[3]||0)-(a[3]||0))[0];
+const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(ev(r,t))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t+10&&m<=t+20))return now().m<t+20?'e':'s';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+13).pop();return a&&a[1]>=0?'v':'n'};
 function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('aria-pressed',S.d);$('onlyF').setAttribute('aria-pressed',S.f);
  const rs=R.filter(r=>r.p===S.p),lv=rs.filter(last),out=lv.filter(r=>last(r).v[0]===-1).length,td=rs.reduce((a,r)=>a+today(r).length,0);
  $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos'],[lv.length?out+' de '+lv.length:'–','esgotadas'],[D?.hoje===n.day?td:'–','voltas hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
