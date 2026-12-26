@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#130c33);--ink:light-dark(#1c1145,#f3f0ff);--mut:light-dark(#5d5480,#b6acdb);--card:light-dark(#f3f0fc,#21174f);--line:light-dark(#d9d2f0,#3b2e75);--deep:#2b1a7a;--deep2:#1d1159;--y:#ffcb2e;--ok:light-dark(#0b6b46,#6fe0ad);--no:light-dark(#a92744,#ff9db0)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130c33);--ink:light-dark(#1c1145,#f3f0ff);--mut:light-dark(#5d5480,#b6acdb);--card:light-dark(#f3f0fc,#21174f);--line:light-dark(#d9d2f0,#3b2e75);--deep:#2b1a7a;--deep2:#1d1159;--y:#ffcb2e;--md:light-dark(#8a6100,#ffcb2e);--ok:light-dark(#0b6b46,#6fe0ad);--no:light-dark(#a92744,#ff9db0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.42 Outfit,system-ui,sans-serif;overflow-x:clip}
@@ -30,7 +30,7 @@ h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}h1 svg{width
 .nx{display:flex;align-items:baseline;gap:0 8px;padding:6px 12px 0;flex-wrap:wrap}
 .nx b{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.nx span{font-size:13px;color:#cfc6f5}.nx .in{margin-left:auto;color:var(--y);font-weight:600;font-size:13px}
 .sl{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px}.sl::-webkit-scrollbar{display:none}
-.sl button{flex:1 0 46px;height:42px;min-height:0;position:relative;padding:21px 0 0;font-size:12.5px;line-height:1;color:#cfc6f5;font-variant-numeric:tabular-nums}
+.sl button{flex:1 0 63px;height:42px;min-height:0;position:relative;padding:21px 0 0;font-size:12.5px;line-height:1;color:#cfc6f5;font-variant-numeric:tabular-nums}
 .sl button+button::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:linear-gradient(90deg,var(--y) var(--f),#4a38a5 var(--f))}
 .sl i{position:absolute;z-index:1;top:7px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--deep2);border:2px solid var(--y)}
 .sl .past i{border-color:#8171d6;background:#8171d6}.sl .y i{border-color:#7ff0ba;background:#7ff0ba}
@@ -39,7 +39,8 @@ h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}h1 svg{width
 .sl u{position:absolute;z-index:2;top:5px;width:2px;height:14px;margin-left:-1px;background:#fff;border-radius:2px}
 .rd{display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px 8px;border-top:1px solid #38259a;margin-top:3px}
 .rd button{background:#38259a;color:#fff;min-height:30px;padding:2px 9px;border-radius:0 8px 0 0;font-size:13px;font-weight:600;line-height:1.15;text-align:start}
-.fb{display:inline-flex;align-items:flex-end;gap:2px;height:11px;vertical-align:-1px}.fb i{width:3px;height:5px;background:currentColor;opacity:.28}.fb i:nth-child(2){height:8px}.fb i:nth-child(3){height:11px}.fb i.on{opacity:1}
+.fb{width:15px;height:12px;vertical-align:-1px;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}.f3{stroke:var(--ok)}.f2{stroke:var(--md)}.f1{stroke:var(--no)}
+.pn,.one{--ok:#7ff0ba;--no:#ff9db0;--md:#ffcb2e}.sl .fb{width:13px;height:10px;margin-left:2px;vertical-align:0}
 .rd em{font-style:normal;font-weight:400;color:#cfc6f5;margin-left:6px;white-space:nowrap}.rd em.y{color:#7ff0ba;font-weight:600}
 @media(min-width:760px){.tabs button{font-size:14px}}
 </style>
@@ -67,7 +68,7 @@ h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}h1 svg{width
 .star[aria-pressed=true] svg{fill:var(--y);stroke:#b98a00}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chips span{border:1.5px solid var(--line);padding:1px 7px;font-size:14px;border-radius:0 7px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
-.chips .n{background:var(--y);color:#1c1145;border-color:var(--y)}.chips .p{opacity:.6}
+.chips .n{background:var(--y);color:#1c1145;border-color:var(--y)}.chips .p{opacity:.75}.chips .n .fb{stroke:#1c1145}
 .st{font-weight:600}.st.ok{color:var(--ok)}.st.no{color:var(--no)}
 .c .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.c .ft p{font-size:14px;line-height:1.3}.c .btn{background:var(--deep);color:#fff;flex:none;min-height:36px;font-size:13px}.one .btn{background:var(--y);color:#1c1145}
 </style>
@@ -110,7 +111,7 @@ ul{margin:0;padding-left:20px}
 </div></div></section>
 <section class="foot">
 <div><h2>Como a taxa é medida</h2><p>Um coletor lê os quatro parques a cada 5 minutos. Conta como drop quando uma atração esgotada há 10 minutos ou mais volta, ou quando o retorno oferecido adianta 1 hora ou mais e o ganho se mantém na leitura seguinte. A taxa é a parte dos dias em que isso aconteceu naquele horário, nos últimos 30 dias.</p></div>
-<div><h2>Forte ou fraco</h2><p>A força mostra quanto tempo a vaga ficou aberta. <b>Forte</b>: 30 minutos ou mais. <b>Médio</b>: de 15 a 25. <b>Fraco</b>: até 10, muitas vezes só cancelamento. A Disney não divulga quantas vagas solta, então a força indica a chance de conseguir, não a quantidade.</p></div>
+<div><h2>Forte ou fraco</h2><p>A força mostra quanto tempo a vaga ficou aberta. <span id="lg3"></span> <b>Forte</b>: 30 minutos ou mais. <span id="lg2"></span> <b>Médio</b>: de 15 a 25. <span id="lg1"></span> <b>Fraco</b>: até 10, muitas vezes só cancelamento. A Disney não divulga quantas vagas solta, então a força indica a chance de conseguir, não a quantidade.</p></div>
 <div><h2>Mandar para o cliente</h2><p>Copia os horários do parque aberto em texto, prontos para o WhatsApp. Se houver favoritas nesse parque, vão só elas.</p><button class="btn pri" id="wpp">Copiar plano do parque</button></div>
 <div><h2>De onde vem</h2><p>Disponibilidade e taxa: coleta própria na API pública <a href="https://themeparks.wiki">ThemeParks.wiki</a>. Até uma atração ter 7 dias de coleta, os horários são os publicados pelo <a href="https://www.kennythepirate.com/2026/04/10/tips-to-maximize-your-disney-world-lightning-lanes/">KennythePirate</a> em abril de 2026; Seven Dwarfs vem do <a href="https://blogmickey.com/2025/09/lightning-lane-pass-refill-times-walt-disney-world/">Blog Mickey</a>, set/2025. São estimativas: lotação, clima ou parada podem cancelar um drop. Outra referência: <a href="https://www.thrill-data.com/lightning-lane/wdw/popup">Thrill-Data</a>. Sem vínculo com a Disney.</p></div>
 </section>
@@ -200,13 +201,17 @@ function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br
  if(head.k!==S.p+nx){head.k=S.p+nx;S.sel=null;head.go=true}
  const t=ts.includes(S.sel)?S.sel:nx??ts.at(-1),w=t-n.m;
  $('next').innerHTML=t==null?'<span>Nenhum horário de drop conhecido para este parque ainda.</span>':`<b>${hm(t)}</b><span>${hm(t+off())} no Brasil</span><span class="in">${nx==null&&S.sel==null?`Próximo: amanhã, ${hm(ts[0])}`:w<0?'Já passou':w>59?`Faltam ${Math.floor(w/60)}h${pad(w%60)}`:w>1?`Faltam ${w} min`:'É agora'}</span>`;
- el.innerHTML=ts.map((x,j)=>{const f=j===i&&j?Math.round((n.m-ts[j-1])/(x-ts[j-1])*100):x<n.m?100:0,ok=x<n.m&&by[x].some(o=>hit(o.r,o.t)==='y');return`<button data-t="${x}" class="${j===i?'up':x<n.m?'past':''}${ok?' y':''}" aria-pressed="${x===t}" aria-label="${hm(x)}${ok?', saiu':''}" style="--f:${f}%">${j===i&&j?`<u style="left:${f-50}%"></u>`:''}<i></i>${hm(x)}</button>`}).join('');
+ const best=x=>{const d=by[x].map(o=>x<n.m?ev(o.r,o.t)?.[3]:o.r.med.find(m=>mins(m.t)===o.t)?.dur).filter(d=>d!=null);return d.length?Math.max(...d):null};
+ el.innerHTML=ts.map((x,j)=>{const f=j===i&&j?Math.round((n.m-ts[j-1])/(x-ts[j-1])*100):x<n.m?100:0,ok=x<n.m&&by[x].some(o=>hit(o.r,o.t)==='y');return`<button data-t="${x}" class="${j===i?'up':x<n.m?'past':''}${ok?' y':''}" aria-pressed="${x===t}" aria-label="${hm(x)}${ok?', saiu':''}" style="--f:${f}%">${j===i&&j?`<u style="left:${f-50}%"></u>`:''}<i></i>${hm(x)}${bars(best(x))}</button>`}).join('');
  if(head.go){head.go=false;const u=el.querySelector('[aria-pressed=true]');if(u)el.scrollLeft=u.offsetLeft-el.clientWidth/2+u.offsetWidth/2}
  $('rd').innerHTML=(by[t]||[]).map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n.replace(/^(Star Wars|Millennium Falcon|Guardians of the Galaxy): /,''))}${x==='y'?`<em class="y">${bars(ev(r,q)[3])} ${force(ev(r,q)[3],ev(r,q)[4])||'Saiu'}</em>`:x?`<em>${{v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>${bars(c.dur)} ${c.pc}%</em>`:''}</button>`}).join('')}
 // o previsto se confirmou? y saiu, v já havia vaga, n não visto, s sem leitura no horário
 // força = quanto tempo a vaga durou: 3 forte (30+ min), 2 médio (15 a 25), 1 fraco (até 10)
 const lv=d=>d>=30?3:d>=15?2:1,FN=['','Fraco','Médio','Forte'];
-const bars=d=>d==null?'':`<span class="fb" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=lv(d)?'on':''}"></i>`).join('')}</span>`;
+const ZG=['','M1 2 5.500 6.500 8 4 14 11M14 6.500V11H9.500','M1 8 5 4 9 8 14 5.500M10.500 4 14 5.500 12.500 9','M1 11 5.500 6 8 8.500 14 2M14 6.500V2H9.500'];
+const bars=d=>d==null?'':`<svg class="fb f${lv(d)}" viewBox="0 0 15 13" role="img" aria-label="${FN[lv(d)]}"><path d="${ZG[lv(d)]}"/></svg>`;
+// ícone do horário: o que aconteceu hoje, se já passou; senão, a força típica do histórico
+const ic=(r,t)=>mins(t)<now().m?bars(ev(r,mins(t))?.[3]):bars(r.med.find(m=>m.t===t)?.dur);
 const force=(d,open)=>d==null?'':open&&d<30?'Ainda aberta':FN[lv(d)];
 const ev=(r,t)=>today(r).filter(x=>Math.abs(x[0]-5-t)<=8).sort((a,b)=>(b[3]||0)-(a[3]||0))[0];
 const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(ev(r,t))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t&&m<=t+12))return's';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+8).pop();return a&&a[1]>=0?'v':'n'};
@@ -215,9 +220,9 @@ function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('ari
  $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos'],[lv.length?out+' de '+lv.length:'–','esgotadas'],[D?.hoje===n.day?td:'–','voltas hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
  const m=D?.leitura?.[S.p];$('read').textContent=m!=null?`${P[S.p]}: leitura ${D.hoje===n.day?'de hoje':'de '+dm(D.hoje)} às ${hm(m)} de Orlando. ${D.dias.length} ${D.dias.length===1?'dia':'dias'} no histórico.`+(D.hoje===n.day&&n.m-m>20?' O coletor está atrasado.':''):ready?'Ainda sem leitura do coletor.':'Carregando…';
  const hoje=td=>{if(td.some(x=>x[3]==null))return'Hoje: '+td.map(x=>hm(x[0]-5)).join(', ');const g=td.filter(x=>x[3]>=15||x[4]),f=td.length-g.length;
-  return(g.length?'Hoje: '+g.map(x=>`<span style="white-space:nowrap">${bars(x[3])} ${hm(x[0]-5)}</span>`).join(', '):'')+(f?`${g.length?' · mais ':'Hoje: só '}${f} ${f>1?'fracos':'fraco'}`:'')};
+  return(g.length?'Hoje: '+g.map(x=>`<span style="white-space:nowrap">${bars(x[3])} ${hm(x[0]-5)}</span>`).join(', '):'')+(f?`${g.length?' · mais ':'Hoje: só '}<span style="white-space:nowrap">${bars(5)} ${f} ${f>1?'fracos':'fraco'}</span>`:'')};
  const card=r=>{const c=state(r),k=r.med.length&&r.dias>=7?Math.max(...r.med.map(x=>x.pc)):0,td=today(r),nx=r.d.find(t=>mins(t)>=n.m);return`<article class="c${r.t==='S'?' one':''}"><div class="hd"><div><h3>${E(r.n)}</h3>${q?`<span class="sm">${P[r.p]}</span>`:''}</div><button class="star" data-f="${r.id}" aria-pressed="${fav.includes(r.id)}" aria-label="Favoritar ${E(r.n)}">${star}</button></div>
- ${r.d.length?`<div class="chips">${r.d.map(t=>`<span class="${t===nx?'n':mins(t)<n.m?'p':''}">${T(t)}</span>`).join('')}</div>`:'<p class="sm">'+(r.dias>=7?'Sem drop em horário fixo':'Sem horário de drop conhecido ainda')+'</p>'}
+ ${r.d.length?`<div class="chips">${r.d.map(t=>`<span class="${t===nx?'n':mins(t)<n.m?'p':''}">${T(t)}${(x=>x&&' '+x)(ic(r,t))}</span>`).join('')}</div>`:'<p class="sm">'+(r.dias>=7?'Sem drop em horário fixo':'Sem horário de drop conhecido ainda')+'</p>'}
  <div class="ft"><p><span class="st ${c[0]}">${c[1]}</span>${k?` · melhor taxa ${k}%`:''}${td.length?`<br>${hoje(td)}`:''}</p><button class="btn" data-o="${r.id}">Ver como foi</button></div></article>`};
  const one=L.filter(r=>r.t==='S'),mul=L.filter(r=>r.t!=='S'),sec=(h,t,a)=>a.length?`<h2>${h} <span class="sm">${t}</span></h2>${a.map(card).join('')}`:'';
  $('grid').innerHTML=sec('Individual','Single Pass, compra separada',one)+sec('Multi Pass','em ordem alfabética',mul)||'<p>Nada encontrado. Tente parte do nome em inglês ou desligue os filtros.</p>'}
@@ -252,7 +257,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(b.id==='wpp'){const rs=R.filter(r=>r.p===S.p&&r.d.length),fs=rs.filter(r=>fav.includes(r.id));copy(`*Drops do Lightning Lane: ${P[S.p]}*\nHorário de Orlando (${rs[0]?.dias>=7?'medido nos últimos dias':'estimativa'})\n\n${(fs.length?fs:rs).map(r=>`*${r.n}*: ${r.d.map(T).join(', ')}`).join('\n')}\n\nAbra o app 2 minutos antes e siga atualizando por uns 10 minutos.`)}});
 $('dlg').addEventListener('close',()=>{S.open=null});
 $('q').addEventListener('input',e=>{S.q=e.target.value;body()});
-all();
+[5,15,30].forEach((d,i)=>$('lg'+(i+1)).innerHTML=bars(d));all();
 setInterval(()=>{head();if(!S.open&&document.activeElement?.closest?.('#grid')==null)body()},30000);
 const load=async()=>{try{D=await get('resumo.json',Math.floor(Date.now()/6e4));days[D.hoje]=await get(D.hoje+'.json',Math.floor(Date.now()/6e4)).catch(()=>days[D.hoje]);use()}catch{}ready=true;all()};
 load();setInterval(()=>document.hidden||load(),150000);document.addEventListener('visibilitychange',()=>document.hidden||load());
