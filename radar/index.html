@@ -23,8 +23,8 @@ header .sm{color:#cfc6f5}
 h1{font-size:clamp(17px,4.7vw,24px);line-height:1.1;font-weight:700;display:flex;align-items:center;gap:11px}
 h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}.rdr{position:relative;flex:none;width:56px;height:56px;border-radius:50%;border:2.5px solid var(--y);background:radial-gradient(circle closest-side,#0000 0 40%,#ffcb2e99 42% 44%,#0000 46% 68%,#ffcb2e99 70% 72%,#0000 74%)}
 .rdr i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffcb2e00 0 72%,#ffcb2e88 98.500%,var(--y) 98.600%);animation:sw 3.5s linear infinite}
-.rdr::after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2.5px var(--deep)}
-.rdr b{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px var(--y);animation:bl 3.5s linear infinite}
+.rdr::after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2px var(--deep)}
+.rdr b{position:absolute;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 3px .5px var(--y);animation:bl 3.5s linear infinite}
 @keyframes bl{0%{opacity:1;transform:scale(1.35)}22%{opacity:.9;transform:none}75%,99%{opacity:0}}
 @keyframes sw{to{transform:rotate(360deg)}}
 .top .sm{text-align:right;font-size:13px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
