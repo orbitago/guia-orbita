@@ -201,17 +201,20 @@ function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br
  if(head.k!==S.p+nx){head.k=S.p+nx;S.sel=null;head.go=true}
  const t=ts.includes(S.sel)?S.sel:nx??ts.at(-1),w=t-n.m;
  $('next').innerHTML=t==null?'<span>Nenhum horário de drop conhecido para este parque ainda.</span>':`<b>${hm(t)}</b><span>${hm(t+off())} no Brasil</span><span class="in">${nx==null&&S.sel==null?`Próximo: amanhã, ${hm(ts[0])}`:w<0?'Já passou':w>59?`Faltam ${Math.floor(w/60)}h${pad(w%60)}`:w>1?`Faltam ${w} min`:'É agora'}</span>`;
- const best=x=>{const d=by[x].map(o=>x<n.m?ev(o.r,o.t)?.[3]:o.r.med.find(m=>mins(m.t)===o.t)?.dur).filter(d=>d!=null);return d.length?Math.max(...d):null};
+ const best=x=>{const d=by[x].map(o=>x<n.m?ev(o.r,o.t)?.[3]:tip(o.r,hm(o.t))).filter(d=>d!=null);return d.length?Math.max(...d):null};
  el.innerHTML=ts.map((x,j)=>{const f=j===i&&j?Math.round((n.m-ts[j-1])/(x-ts[j-1])*100):x<n.m?100:0,ok=x<n.m&&by[x].some(o=>hit(o.r,o.t)==='y');return`<button data-t="${x}" class="${j===i?'up':x<n.m?'past':''}${ok?' y':''}" aria-pressed="${x===t}" aria-label="${hm(x)}${ok?', saiu':''}" style="--f:${f}%">${j===i&&j?`<u style="left:${f-50}%"></u>`:''}<i></i>${hm(x)}${bars(best(x))}</button>`}).join('');
  if(head.go){head.go=false;const u=el.querySelector('[aria-pressed=true]');if(u)el.scrollLeft=u.offsetLeft-el.clientWidth/2+u.offsetWidth/2}
- $('rd').innerHTML=(by[t]||[]).map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n.replace(/^(Star Wars|Millennium Falcon|Guardians of the Galaxy): /,''))}${x==='y'?`<em class="y">${bars(ev(r,q)[3])} ${force(ev(r,q)[3],ev(r,q)[4])||'Saiu'}</em>`:x?`<em>${{v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>${bars(c.dur)} ${c.pc}%</em>`:''}</button>`}).join('')}
+ $('rd').innerHTML=(by[t]||[]).map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n.replace(/^(Star Wars|Millennium Falcon|Guardians of the Galaxy): /,''))}${x==='y'?`<em class="y">${bars(ev(r,q)[3])} ${force(ev(r,q)[3],ev(r,q)[4])||'Saiu'}</em>`:x?`<em>${{v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>${bars(c.dur)} ${c.pc}%</em>`:t>=n.m&&tip(r,hm(q))?`<em class="y">${bars(tip(r,hm(q)))} ${FN[lv(tip(r,hm(q)))]}</em>`:''}</button>`}).join('')}
 // o previsto se confirmou? y saiu, v já havia vaga, n não visto, s sem leitura no horário
 // força = quanto tempo a vaga durou: 3 forte (30+ min), 2 médio (15 a 25), 1 fraco (até 10)
 const lv=d=>d>=30?3:d>=15?2:1,FN=['','Fraco','Médio','Forte'];
 const ZG=['','M1 2 5.500 6.500 8 4 14 11M14 6.500V11H9.500','M1 8 5 4 9 8 14 5.500M10.500 4 14 5.500 12.500 9','M1 11 5.500 6 8 8.500 14 2M14 6.500V2H9.500'];
 const bars=d=>d==null?'':`<svg class="fb f${lv(d)}" viewBox="0 0 15 13" role="img" aria-label="${FN[lv(d)]}"><path d="${ZG[lv(d)]}"/></svg>`;
+// força marcada à mão (em minutos) até o histórico do coletor ter a dele
+const MAO={'7dmt':{'14:15':30}};
+const tip=(r,t)=>r.med.find(m=>m.t===t)?.dur??MAO[r.id]?.[t];
 // ícone do horário: o que aconteceu hoje, se já passou; senão, a força típica do histórico
-const ic=(r,t)=>mins(t)<now().m?bars(ev(r,mins(t))?.[3]):bars(r.med.find(m=>m.t===t)?.dur);
+const ic=(r,t)=>mins(t)<now().m?bars(ev(r,mins(t))?.[3]):bars(tip(r,t));
 const force=(d,open)=>d==null?'':open&&d<30?'Ainda aberta':FN[lv(d)];
 const ev=(r,t)=>today(r).filter(x=>Math.abs(x[0]-5-t)<=8).sort((a,b)=>(b[3]||0)-(a[3]||0))[0];
 const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(ev(r,t))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t&&m<=t+12))return's';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+8).pop();return a&&a[1]>=0?'v':'n'};
