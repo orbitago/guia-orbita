@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Radar de drops Disney</title>
-<meta name="claude:search" content="Painel em português dos horários de drop (matrix) do Lightning Lane nos quatro parques do Walt Disney World. A pessoa escolhe o parque, busca a atração na lupa, vê a linha do tempo do dia, a última leitura de disponibilidade e consulta o gráfico de cada dia e a taxa medida por um coletor automático. Visual roxo-azulado profundo com amarelo.">
+<meta name="claude:search" content="Painel em português dos horários de drop (matrix) do Lightning Lane nos quatro parques do Walt Disney World. A pessoa escolhe o parque, busca a atração na lupa, vê a agenda do dia, a última leitura de disponibilidade e consulta o gráfico de cada dia e a taxa medida por um coletor automático. Visual roxo-azulado profundo com amarelo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
@@ -24,25 +24,29 @@ h1{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:700;margin:12px 0
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
 .tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;padding:6px 4px;font-size:14px;line-height:1.15;font-weight:500}
 .tabs [aria-pressed=true]{background:var(--y);color:#1c1145;font-weight:700}
-.next{font-size:20px;font-weight:600;margin-bottom:12px;line-height:1.3}
-.tl{background:var(--deep2);border-radius:0 28px 0 0;padding:14px 12px 10px}
-.row{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:10px;align-items:center;min-height:36px;width:100%;color:#fff;text-align:start;padding:0;font-size:14px;line-height:1.15}
-button.row{min-height:44px}
-.tr{position:relative;height:100%;min-height:30px;border-bottom:1px solid #4a38a5}
-.tr i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--y);border-radius:0 6px 0 0}
-.tr i.past{background:#8171d6}
-.tr b{position:absolute;top:0;bottom:-1px;width:2px;background:#fff}
-.ax .tr span{position:absolute;font-size:13px;transform:translateX(-50%);color:#cfc6f5;white-space:nowrap}
-.ax .tr{border:0;min-height:22px}
-@media(min-width:700px){.row{grid-template-columns:200px minmax(0,1fr)}.tabs button{font-size:16px}}
+.pn{border:1.5px solid var(--y);border-radius:0 32px 0 0;background:var(--deep2);overflow:hidden}
+.nx{padding:18px 18px 16px;display:grid;gap:14px 28px;align-items:end}
+.nx p{color:#cfc6f5;font-size:15px}
+.nx .big{font-size:clamp(56px,17vw,84px);font-weight:700;line-height:.95;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nx .big small{font-size:17px;font-weight:500;letter-spacing:0;color:#cfc6f5;margin-left:10px;white-space:nowrap}
+.nx .in{color:var(--y);font-weight:600;font-size:18px}
+.nx ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.nx ul button{color:#fff;background:#38259a;padding:6px 14px;border-radius:0 12px 0 0;font-weight:600;text-align:start;line-height:1.2}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x proximity;border-top:1px solid #4a38a5;scrollbar-width:thin;scrollbar-color:#6c59cc transparent;position:relative}
+.sl section{flex:1 0 164px;padding:12px 14px 14px;border-right:1px solid #4a38a5;scroll-snap-align:start}
+.sl h3{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.sl h3+span{font-size:13px;color:#cfc6f5}
+.sl .up{background:var(--y);color:#1c1145}.sl .up h3+span{color:#1c1145}
+.sl .past h3{color:#a99be8}
+.sl button{display:block;width:100%;text-align:start;min-height:44px;padding:5px 0;line-height:1.2;font-size:15px;font-weight:500}
+.sl em{display:block;font-style:normal;font-size:13px;color:#cfc6f5;font-weight:400}.sl .up em{color:#1c1145}.sl em.y{color:#7ff0ba;font-weight:600}
+@media(min-width:760px){.nx{grid-template-columns:auto minmax(0,1fr)}.tabs button{font-size:16px}}
 </style>
 <header><div class="w">
 <div class="top"><b>Órbita</b><span class="sm" id="clock"></span></div>
 <h1>Radar de drops Disney</h1>
 <div class="tabs" id="tabs"></div>
-<p class="next" id="next"></p>
-<div class="tl" id="tl"></div>
-<p class="sm" style="margin-top:8px">Horário de Orlando. Amarelo ainda vem hoje, lilás já passou, linha branca é agora.</p>
+<div class="pn"><div class="nx" id="next"></div><div class="sl" id="tl" tabindex="0" aria-label="Drops previstos para hoje"></div></div>
+<p class="sm" style="margin-top:8px">Horário de Orlando. Deslize para ver o dia todo.</p>
 </div></header>
 <style>
 .bar{display:flex;gap:8px;margin:20px 0 10px;flex-wrap:wrap}
@@ -89,10 +93,23 @@ dialog::backdrop{background:#0d0630b0}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--y);color:#1c1145;padding:10px 18px;font-weight:600;border-radius:0 14px 0 0;z-index:9}
 ul{margin:0;padding-left:20px}
 </style>
+<style>
+.tips{background:var(--deep);color:#fff;margin:36px calc(50% - 50vw) 0;padding:28px 0 30px}.tips a{color:#fff}
+.tips h2{font-size:28px;line-height:1.1;margin-bottom:16px}.tips .w>div{display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.tips h3{font-size:18px;color:var(--y);line-height:1.25;margin-bottom:3px}.tips .sm{color:#cfc6f5}
+</style>
+<section class="tips"><div class="w"><h2>Como pegar um drop</h2><div>
+<div><h3>Fique com o app aberto no minuto certo</h3><p>A vaga costuma surgir de 15 a 30 segundos depois do horário. <a href="https://www.kennythepirate.com/2026/04/10/tips-to-maximize-your-disney-world-lightning-lanes/">KennythePirate</a></p></div>
+<div><h3>Pegue primeiro, ajuste depois</h3><p>Aceite o horário que vier e use a opção de modificar em seguida. <a href="https://www.disneyfanatic.com/disney-world-hack-for-sold-out-lightning-lane-passes-lets-fans-get-on-their-favorite-rides-rl1/">Disney Fanatic</a></p></div>
+<div><h3>A janela é curta</h3><p>Em 2025, a vaga que voltava durava em média menos de 5 minutos. <a href="https://blog.lightningbrain.app/disney-world/lightning-lane-resupply-patterns/">LightningBrain</a></p></div>
+<div><h3>À tarde é mais fácil adiantar</h3><p>Um visitante conta que atualizar o app rendia mais à tarde e à noite do que de manhã. <a href="https://forums.wdwmagic.com/threads/lightning-lane-drop-times.984387/">Fórum WDWMagic</a></p></div>
+<div><h3>Existe vaga fantasma</h3><p>Às vezes o horário aparece e não deixa reservar. O mesmo relato sugere não contar com o drop como certo. <a href="https://forums.wdwmagic.com/threads/lightning-lane-drop-times.984387/">Fórum WDWMagic</a></p></div>
+<div><h3>Slinky: espere a tarde</h3><p>Antes das 13h quase não há vaga do dia. Não gaste a manhã atualizando. <a href="https://www.disboards.com/threads/lightning-lanes-available-tomorrow-and-still-unsure.3975043/">DISboards</a></p></div>
+</div></div></section>
 <section class="foot">
 <div><h2>Como a taxa é medida</h2><p>Um coletor lê os quatro parques a cada 5 minutos. Conta como drop quando uma atração esgotada há 10 minutos ou mais volta, ou quando o retorno oferecido adianta 1 hora ou mais e o ganho se mantém na leitura seguinte. A taxa é a parte dos dias em que isso aconteceu naquele horário, nos últimos 30 dias.</p></div>
 <div><h2>Mandar para o cliente</h2><p>Copia os horários do parque aberto em texto, prontos para o WhatsApp. Se houver favoritas nesse parque, vão só elas.</p><button class="btn pri" id="wpp">Copiar plano do parque</button></div>
-<div><h2>De onde vem</h2><p>Disponibilidade e taxa: coleta própria na API pública <a href="https://themeparks.wiki">ThemeParks.wiki</a>. Até uma atração ter 7 dias de coleta, os horários são os do <a href="https://blogmickey.com/2025/09/lightning-lane-pass-refill-times-walt-disney-world/">Blog Mickey</a>, set/2025. São estimativas, e a Disney pode pular um drop. Outra referência: <a href="https://www.thrill-data.com/lightning-lane/wdw/popup">Thrill-Data</a>. Sem vínculo com a Disney.</p></div>
+<div><h2>De onde vem</h2><p>Disponibilidade e taxa: coleta própria na API pública <a href="https://themeparks.wiki">ThemeParks.wiki</a>. Até uma atração ter 7 dias de coleta, os horários são os publicados pelo <a href="https://www.kennythepirate.com/2026/04/10/tips-to-maximize-your-disney-world-lightning-lanes/">KennythePirate</a> em abril de 2026; Seven Dwarfs vem do <a href="https://blogmickey.com/2025/09/lightning-lane-pass-refill-times-walt-disney-world/">Blog Mickey</a>, set/2025. São estimativas: lotação, clima ou parada podem cancelar um drop. Outra referência: <a href="https://www.thrill-data.com/lightning-lane/wdw/popup">Thrill-Data</a>. Sem vínculo com a Disney.</p></div>
 </section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
@@ -102,10 +119,10 @@ ul{margin:0;padding-left:20px}
 const P={mk:'Magic Kingdom',ep:'EPCOT',hs:'Hollywood Studios',ak:'Animal Kingdom'};
 // id, parque, nome, tipo (M multi, S single), horários de drop, observação, página no Thrill-Data
 const R=[
-['tiana','mk',"Tiana's Bayou Adventure",'M','9:45 11:45 13:45 15:45 17:45 19:45 21:45','Manhã e começo da tarde são os mais confiáveis. Chuva à tarde pode cancelar os da noite.','tianasbayouadventure'],
-['7dmt','mk','Seven Dwarfs Mine Train','S','14:15 18:00','O das 18h não sai em noite de festa de Halloween.','sevendwarfsminetrain'],
-['btmrr','mk','Big Thunder Mountain','M','','Estava em reforma no levantamento de 2025, então ainda não há horário publicado aqui.','bigthundermountainrailroad'],
-['tron','mk','TRON Lightcycle / Run','S',''],
+['tiana','mk',"Tiana's Bayou Adventure",'M','9:47 11:47 13:47 15:47 17:47 19:47 21:47','De duas em duas horas. O último depende do fechamento: 15:47 se fecha às 18h, 19:47 se fecha às 21h ou 22h, 21:47 se fecha às 23h.'],
+['7dmt','mk','Seven Dwarfs Mine Train','S','14:15 18:00','Horários de um levantamento de 2025. O das 18h não sai em noite de festa.'],
+['btmrr','mk','Big Thunder Mountain','M','','Reabriu em maio de 2026. Ainda não achei horário fixo publicado.'],
+['tron','mk','TRON Lightcycle / Run','S','','Raro: em 2025 voltava cerca de 3 vezes por dia e quase sempre sumia em menos de 5 minutos.'],
 ['peter','mk',"Peter Pan's Flight",'M',''],
 ['space','mk','Space Mountain','M',''],
 ['jungle','mk','Jungle Cruise','M','','Vira Jingle Cruise no Natal.'],
@@ -122,10 +139,10 @@ const R=[
 ['carpets','mk','Magic Carpets of Aladdin','M',''],
 ['philhar','mk',"Mickey's PhilharMagic",'M',''],
 ['laugh','mk','Monsters, Inc. Laugh Floor','M',''],
-['test','ep','Test Track','M','8:45 12:45 14:45','O Lightning Lane mais difícil do EPCOT.','testtrack'],
-['gotg','ep','Guardians of the Galaxy: Cosmic Rewind','S',''],
-['soarin','ep','Soarin','M','','Sem horário claro. Há uma reposição leve perto da abertura do parque.'],
-['remy','ep',"Remy's Ratatouille Adventure",'M','','No levantamento de 2025, já não participava dos drops.'],
+['test','ep','Test Track','M','8:47 12:47 14:47 17:47','O Lightning Lane mais difícil do EPCOT.'],
+['gotg','ep','Guardians of the Galaxy: Cosmic Rewind','S','','Sem horário fixo. Em 2025, as voltas se concentravam entre 15h e 18h.'],
+['soarin','ep','Soarin','M','','Sem horário fixo conhecido.'],
+['remy','ep',"Remy's Ratatouille Adventure",'M','','Sem horário fixo no levantamento de 2025.'],
 ['frozen','ep','Frozen Ever After','M',''],
 ['mission','ep','Mission: SPACE','M',''],
 ['sse','ep','Spaceship Earth','M',''],
@@ -134,22 +151,23 @@ const R=[
 ['turtle','ep','Turtle Talk With Crush','M',''],
 ['figment','ep','Journey Into Imagination With Figment','M',''],
 ['pixar','ep','Disney and Pixar Short Film Festival','M',''],
-['rise','hs','Star Wars: Rise of the Resistance','S','10:45 15:45','','starwarsriseoftheresistance'],
-['slinky','hs','Slinky Dog Dash','M','13:15 15:45','','slinkydogdash'],
-['tsm','hs','Toy Story Mania!','M','13:15 15:45','Mesmos horários do Slinky.','toystorymania'],
-['tot','hs','Tower of Terror','M','13:15 15:45',''],
-['falcon','hs','Millennium Falcon: Smugglers Run','M','','No levantamento de 2025, parecia fora dos drops. Confira o gráfico atual.'],
-['rnrc',"hs","Rock 'n' Roller Coaster (Muppets)",'M',''],
+['rise','hs','Star Wars: Rise of the Resistance','S','10:47 15:47','Em 2025, as voltas se concentravam entre 13h e 16h.'],
+['slinky','hs','Slinky Dog Dash','M','13:17 15:47','Quase não aparece antes das 13h. No fórum DISboards, a janela relatada é 13:18 a 13:19 e 15:47 a 15:50, e some muito rápido.'],
+['tsm','hs','Toy Story Mania!','M','13:17 15:47','Mesmos horários do Slinky.'],
+['tot','hs','Tower of Terror','M','13:17 15:47',''],
+['falcon','hs','Millennium Falcon: Smugglers Run','M','10:47 15:47',''],
+['rnrc',"hs","Rock 'n' Roller Coaster (Muppets)",'M','','Sem horário previsível publicado.'],
 ['mmrr','hs',"Mickey & Minnie's Runaway Railway",'M',''],
 ['saucers','hs','Alien Swirling Saucers','M',''],
 ['startours','hs','Star Tours','M',''],
-['fop','ak','Avatar Flight of Passage','S','7:45 8:45 9:45 10:45 11:45 12:45 13:45 14:45 15:45 16:45','De hora em hora. O primeiro sai antes da abertura.'],
-['everest','ak','Expedition Everest','M','8:45 12:45','O das 12:45 só sai às vezes.'],
-['safari','ak','Kilimanjaro Safaris','M','9:45','Um drop confiável por dia.'],
-['kali','ak','Kali River Rapids','M','13:45','Ocasional, provavelmente depende do clima.'],
+['fop','ak','Avatar Flight of Passage','S','7:47 8:47 9:47 10:47 11:47 12:47 13:47 14:47 15:47 16:47','De hora em hora. O primeiro acompanha a abertura; o último é 16:47 se o parque fecha às 18h e 17:47 se fecha às 19h.'],
+['everest','ak','Expedition Everest','M','8:47 12:47 15:47','Mais comum em dia cheio.'],
+['safari','ak','Kilimanjaro Safaris','M','9:47 12:47',''],
+['kali','ak','Kali River Rapids','M','13:47','Depende do clima.'],
 ['navi','ak',"Na'vi River Journey",'M',''],
 ['zoo','ak','Zootopia: Better Zoogether!','M','']
 ].map(([id,p,n,t,d,o='',s])=>({id,p,n,t,o,s,pub:d?d.split(' '):[],d:d?d.split(' '):[],med:[]}));
+const TD={"tron":"tronlightcyclerun","peter":"peterpansflight","space":"spacemountain","jungle":"jinglecruise","haunted":"hauntedmansion","pirates":"piratesofthecaribbean","buzz":"buzzlightyearsspacerangerspin","pooh":"themanyadventuresofwinniethepooh","mermaid":"undertheseajourneyofthelittlemermaid","small":"itsasmallworld","dumbo":"dumbotheflyingelephant","speedway":"tomorrowlandspeedway","barn":"thebarnstormer","teacups":"madteaparty","carpets":"themagiccarpetsofaladdin","philhar":"mickeysphilharmagic","laugh":"monstersinclaughfloor","tiana":"tianasbayouadventure","btmrr":"bigthundermountainrailroad","test":"testtrack","gotg":"guardiansofthegalaxycosmicrewind","soarin":"soarinacrossamerica","remy":"remysratatouilleadventure","frozen":"frozeneverafter","mission":"missionspace","sse":"spaceshipearth","land":"livingwiththelandglimmeringgreenhouses","nemo":"theseaswithnemofriends","turtle":"turtletalkwithcrush","figment":"journeyintoimaginationwithfigment","pixar":"disneyandpixarshortfilmfestival","rise":"starwarsriseoftheresistance","slinky":"slinkydogdash","tsm":"toystorymania","tot":"thetwilightzonetowerofterror","falcon":"millenniumfalconsmugglersrun","rnrc":"rocknrollercoasterstarringthemuppets","mmrr":"mickeyminniesrunawayrailway","saucers":"alienswirlingsaucers","startours":"startourstheadventurescontinue","fop":"avatarflightofpassage","everest":"expeditioneverestlegendoftheforbiddenmountain","safari":"kilimanjarosafaris","kali":"kaliriverrapids","navi":"naviriverjourney","zoo":"zootopiabetterzoogether","7dmt":"sevendwarfsminetrain"};
 const RAW='https://raw.githubusercontent.com/orbitago/guia-orbita/dados/';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const mins=t=>{const[h,m]=t.split(':');return h*60+ +m},pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60),T=t=>hm(mins(t));
@@ -174,14 +192,18 @@ const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9z"/></svg>';
 function head(){const n=now();$('clock').textContent=`Orlando ${hm(n.m)} · Brasil ${hm(n.m+off())}`;
  $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.p}">${v}</button>`).join('');
- const rs=R.filter(r=>r.p===S.p&&r.d.length),up=rs.flatMap(r=>r.d.map(t=>({t,r}))).filter(x=>mins(x.t)>=n.m).sort((a,b)=>mins(a.t)-mins(b.t));
- if(up.length){const t=up[0].t,w=mins(t)-n.m;$('next').textContent=`Próximo: ${T(t)} (${br(t)} no Brasil), ${w?'em '+(w>59?Math.floor(w/60)+'h'+pad(w%60):w+' min'):'agora'}. ${up.filter(x=>x.t===t).map(x=>x.r.n).join(', ')}.`}
- else $('next').textContent='Os drops previstos para hoje neste parque já passaram.';
- const A=420,B=1335,x=m=>(m-A)/(B-A)*100;
- $('tl').innerHTML=rs.map(r=>`<button class="row" data-o="${r.id}"><span>${E(r.n)}</span><span class="tr">${n.m>A&&n.m<B?`<b style="left:${x(n.m)}%"></b>`:''}${r.d.map(t=>`<i class="${mins(t)<n.m?'past':''}" style="left:${x(mins(t))}%"></i>`).join('')}</span></button>`).join('')+`<div class="row ax"><span></span><span class="tr">${[8,12,16,20].map(h=>`<span style="left:${x(h*60)}%">${h}h</span>`).join('')}</span></div>`}
+ const rs=R.filter(r=>r.p===S.p&&r.d.length),by={};for(const[t,r]of rs.flatMap(r=>r.d.map(t=>[mins(t),r])).sort((a,b)=>b[0]%5-a[0]%5)){const k=Object.keys(by).find(k=>Math.abs(k-t)<=4)??t;(by[k]??=[]).push({r,t})}
+ const ts=Object.keys(by).map(Number).sort((a,b)=>a-b),nx=ts.find(t=>t>=n.m),w=nx-n.m,seen=ts.filter(t=>t<n.m).flatMap(t=>by[t].map(x=>hit(x.r,x.t)));
+ const list=t=>`<ul>${by[t].map(({r})=>`<li><button data-o="${r.id}">${E(r.n)}</button></li>`).join('')}</ul>`,time=t=>`<div class="big">${hm(t)}<small>${hm(t+off())} no Brasil</small></div>`;
+ $('next').innerHTML=!ts.length?'<p>Nenhum horário de drop conhecido para este parque ainda.</p>':nx!=null?`<div><p>Próximo drop em ${P[S.p]}</p>${time(nx)}</div><div><p class="in">${w>59?`Faltam ${Math.floor(w/60)}h${pad(w%60)}`:w>1?`Faltam ${w} minutos`:'É agora'}</p>${list(nx)}</div>`
+  :`<div><p>Acabou por hoje. O primeiro de amanhã:</p>${time(ts[0])}</div><div><p class="in">Previstos que saíram hoje: ${seen.filter(x=>x==='y').length}</p>${list(ts[0])}</div>`;
+ const h=ts.map(t=>`<section class="${t===nx?'up':t<n.m?'past':''}"><h3>${hm(t)}</h3><span>${hm(t+off())} Brasil</span>${by[t].map(({r,t:q})=>{const x=t<n.m?hit(r,q):'',c=r.med.find(m=>mins(m.t)===q);return`<button data-o="${r.id}">${E(r.n)}${x?`<em class="${x}">${{y:'Saiu',v:'Já tinha vaga',n:'Não visto',s:'Sem leitura'}[x]}</em>`:c?`<em>Taxa ${c.pc}%</em>`:''}</button>`}).join('')}</section>`).join(''),el=$('tl');
+ if(head.h!==h){const same=head.p===S.p+nx,x=el.scrollLeft;el.innerHTML=h;head.h=h;const u=el.querySelector('.up');el.scrollLeft=same?x:u?u.offsetLeft:el.scrollWidth;head.p=S.p+nx}}
+// o previsto se confirmou? y saiu, v já havia vaga, n não visto, s sem leitura no horário
+const hit=(r,t)=>{const f=days[now().day];if(!f)return's';if(today(r).some(x=>Math.abs(x[0]-5-t)<=8))return'y';if(!(f.leituras[r.p]||[]).some(m=>m>=t&&m<=t+12))return's';const a=(f.rides[r.id]||[]).filter(x=>x[0]<=t+8).pop();return a&&a[1]>=0?'v':'n'};
 function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('aria-pressed',S.d);$('onlyF').setAttribute('aria-pressed',S.f);
  const rs=R.filter(r=>r.p===S.p),lv=rs.filter(last),out=lv.filter(r=>last(r).v[0]===-1).length,td=rs.reduce((a,r)=>a+today(r).length,0);
- $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos no dia'],[lv.length?out+' de '+lv.length:'–','esgotadas na leitura'],[D?.hoje===n.day?td:'–','drops vistos hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
+ $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos no dia'],[lv.length?out+' de '+lv.length:'–','esgotadas na leitura'],[D?.hoje===n.day?td:'–','voltas vistas hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
  const m=D?.leitura?.[S.p];$('read').textContent=m!=null?`${P[S.p]}: leitura ${D.hoje===n.day?'de hoje':'de '+dm(D.hoje)} às ${hm(m)} de Orlando. ${D.dias.length} ${D.dias.length===1?'dia':'dias'} no histórico.`+(D.hoje===n.day&&n.m-m>20?' O coletor está atrasado.':''):ready?'Ainda sem leitura do coletor.':'Carregando…';
  $('grid').innerHTML=L.map(r=>{const c=state(r),k=r.med.length&&r.dias>=7?Math.max(...r.med.map(x=>x.pc)):0,td=today(r),nx=r.d.find(t=>mins(t)>=n.m);return`<article class="c"><div class="hd"><div><h3>${E(r.n)}</h3><span class="sm">${q?P[r.p]+' · ':''}${r.t==='S'?'Single Pass':'Multi Pass'}</span></div><button class="star" data-f="${r.id}" aria-pressed="${fav.includes(r.id)}" aria-label="Favoritar ${E(r.n)}">${star}</button></div>
  ${r.d.length?`<div class="chips">${r.d.map(t=>`<span class="${t===nx?'n':mins(t)<n.m?'p':''}">${T(t)}</span>`).join('')}</div>`:'<p class="sm">'+(r.dias>=7?'Sem drop em horário fixo':'Sem horário de drop conhecido ainda')+'</p>'}
@@ -189,11 +211,11 @@ function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('ari
 function det(){const r=R.find(r=>r.id===S.open),d=$('dlg');if(!r){if(d.open)d.close();return}const c=state(r),l=last(r),td=today(r),pos=d.scrollTop;
  d.innerHTML=`<div class="dh"><div><h2 id="dt">${E(r.n)}</h2><span class="sm">${P[r.p]} · ${r.t==='S'?'Single Pass':'Multi Pass'}</span></div><button class="btn" data-x style="background:var(--deep2);color:#fff">Fechar</button></div><div class="db">
  <div><p class="st ${c[0]}" style="font-size:20px">${c[1]}</p>${l?`<p class="sm">Leitura de ${dm(l.at.day)} às ${hm(l.at.m)}${l.v[1]!=null?`, fila comum de ${E(l.v[1])} min`:''}</p>`:''}</div>
- <div><h3>Drops de hoje</h3>${td.length?`<ul>${td.map(([m,v,b])=>`<li>Entre ${hm(m-5)} e ${hm(m)}: ${b?'voltou':'adiantou'}, retorno às ${hm(v)}</li>`).join('')}</ul>`:'<p class="sm">Nenhum visto até agora.</p>'}</div>
+ <div><h3>Voltas de hoje</h3>${td.length?`<ul>${td.map(([m,v,b])=>`<li>Entre ${hm(m-5)} e ${hm(m)}: ${b?'voltou':'adiantou'}, retorno às ${hm(v)}</li>`).join('')}</ul>`:'<p class="sm">Nenhuma vista até agora.</p>'}</div>
  <div><h3>Taxa por horário</h3>${r.med.length?r.med.map(x=>`<div class="dr"><div><b>${x.t}</b><div class="sm">${br(x.t)} Brasil</div></div><div>${x.pc}% <span class="sm">(${x.n} de ${x.de} dias)</span><div class="meter"><i style="width:${x.pc}%"></i></div></div></div>`).join(''):`<p class="sm">${r.dias>=7?'Nenhum horário se repetiu em pelo menos 30% dos dias.':`Histórico em formação: ${r.dias} ${r.dias===1?'dia completo':'dias completos'}. A taxa aparece a partir de 3 dias com drop no mesmo horário.`}</p>`}${r.dias<7&&r.pub.length?`<p style="margin-top:8px">Horários publicados: ${r.pub.map(T).join(', ')}.</p>`:''}</div>
  ${r.o?`<p>${E(r.o)}</p>`:''}
  <div><h3>Dia a dia</h3><p class="leg">Retorno cedo <i></i> tarde · vazio: esgotado · cinza: sem leitura</p><canvas class="hm" id="hm" role="img" aria-label="Retorno oferecido por horário em cada um dos últimos dias"></canvas></div>
- <p><a href="https://www.thrill-data.com/lightning-lane/wdw/${r.s||'popup'}">Comparar no Thrill-Data</a></p></div>`;
+ <p><a href="https://www.thrill-data.com/lightning-lane/wdw/${TD[r.id]||r.id.slice(3).replace(/-/g,'')}">Abrir o gráfico desta atração no Thrill-Data</a></p></div>`;
  if(!d.open)d.showModal();d.scrollTop=pos;heat(r)}
 const get=async(f,k)=>{const x=await fetch(RAW+f+'?t='+k);if(!x.ok)throw 0;return x.json()};
 const mix=(v)=>{const C=[[213,227,74],[98,197,106],[42,156,142],[61,106,153],[91,42,117]],x=Math.max(0,Math.min(3.999,(v-540)/195)),i=Math.floor(x),f=x-i;return`rgb(${C[i].map((a,j)=>Math.round(a+(C[i+1][j]-a)*f))})`};
@@ -218,7 +240,7 @@ $('dlg').addEventListener('close',()=>{S.open=null});
 $('q').addEventListener('input',e=>{S.q=e.target.value;body()});
 all();
 setInterval(()=>{head();if(!S.open&&document.activeElement?.closest?.('#grid')==null)body()},30000);
-const load=async()=>{try{D=await get('resumo.json',Math.floor(Date.now()/6e4));delete days[D.hoje];use()}catch{}ready=true;all()};
+const load=async()=>{try{D=await get('resumo.json',Math.floor(Date.now()/6e4));days[D.hoje]=await get(D.hoje+'.json',Math.floor(Date.now()/6e4)).catch(()=>days[D.hoje]);use()}catch{}ready=true;all()};
 load();setInterval(()=>document.hidden||load(),150000);document.addEventListener('visibilitychange',()=>document.hidden||load());
 }
 </script></body></html>
