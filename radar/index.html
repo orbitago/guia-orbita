@@ -59,6 +59,8 @@ h1{font-size:clamp(23px,5.6vw,34px);line-height:1.05;font-weight:700;margin:6px 
 .sum b{display:block;font-size:20px;line-height:1.1}
 .grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .c{background:var(--card);border-radius:0 18px 0 0;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.grid h2{grid-column:1/-1;font-size:17px;line-height:1.2;margin-top:6px}.grid h2 .sm{font-weight:400;margin-left:4px}
+.one{background:var(--deep);color:#fff;border:1.5px solid var(--y);padding:12px 14px;--ok:#7ff0ba;--no:#ffb3c1;--mut:#cfc6f5;--line:#6352bd}.one h3{font-size:19px!important}
 .c h3{font-size:16px;line-height:1.2;font-weight:600}
 .c .hd{display:flex;gap:8px;justify-content:space-between;align-items:start}
 .star{width:44px;margin:-10px -10px -6px 0;flex:none}.star svg{width:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -67,7 +69,7 @@ h1{font-size:clamp(23px,5.6vw,34px);line-height:1.05;font-weight:700;margin:6px 
 .chips span{border:1.5px solid var(--line);padding:1px 7px;font-size:14px;border-radius:0 7px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
 .chips .n{background:var(--y);color:#1c1145;border-color:var(--y)}.chips .p{opacity:.6}
 .st{font-weight:600}.st.ok{color:var(--ok)}.st.no{color:var(--no)}
-.c .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.c .ft p{font-size:14px;line-height:1.3}.c .btn{background:var(--deep);color:#fff;flex:none;min-height:36px;font-size:13px}
+.c .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.c .ft p{font-size:14px;line-height:1.3}.c .btn{background:var(--deep);color:#fff;flex:none;min-height:36px;font-size:13px}.one .btn{background:var(--y);color:#1c1145}
 </style>
 <main class="w">
 <div class="bar"><label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg><input id="q" type="search" placeholder="Buscar" aria-label="Buscar atração"></label>
@@ -188,7 +190,7 @@ const state=r=>{const l=last(r);if(!l)return['','Sem leitura'];const[a,,c]=l.v;
 const today=r=>D?.hoje===now().day?(D.rides?.[r.id]?.hoje||[]):[];
 const use=()=>{for(const[id,[p,n,t]]of Object.entries(D.extras||{}))if(P[p]&&!R.some(r=>r.id===id))R.push({id,p,n,t,o:'',pub:[],d:[],med:[]});
  for(const r of R){const x=D.rides?.[r.id];r.dias=x?.dias||0;r.med=(x?.horas||[]).map(([m,n,de])=>({t:hm(m-5),n,de,pc:Math.round(n/de*100)}));r.d=r.dias>=7?r.med.map(x=>x.t):r.pub;if(r.dias>=7)r.o=''}};
-const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.p]).includes(q):r.p===S.p)&&(!S.d||r.d.length)&&(!S.f||fav.includes(r.id))).sort((a,b)=>(b.d.length>0)-(a.d.length>0))};
+const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.p]).includes(q):r.p===S.p)&&(!S.d||r.d.length)&&(!S.f||fav.includes(r.id))).sort((a,b)=>(b.t==='S')-(a.t==='S')||norm(a.n).localeCompare(norm(b.n)))};
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9z"/></svg>';
 function head(){const n=now();$('clock').textContent=`Orlando ${hm(n.m)} · Brasil ${hm(n.m+off())}`;
  $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.p}">${v}</button>`).join('');
@@ -205,9 +207,11 @@ function body(){const n=now(),L=list(),q=S.q.trim();$('onlyD').setAttribute('ari
  const rs=R.filter(r=>r.p===S.p),lv=rs.filter(last),out=lv.filter(r=>last(r).v[0]===-1).length,td=rs.reduce((a,r)=>a+today(r).length,0);
  $('sum').innerHTML=[[rs.reduce((a,r)=>a+r.d.length,0),'drops previstos'],[lv.length?out+' de '+lv.length:'–','esgotadas'],[D?.hoje===n.day?td:'–','voltas hoje']].map(([a,b])=>`<div><b>${a}</b><span class="sm">${b}</span></div>`).join('');
  const m=D?.leitura?.[S.p];$('read').textContent=m!=null?`${P[S.p]}: leitura ${D.hoje===n.day?'de hoje':'de '+dm(D.hoje)} às ${hm(m)} de Orlando. ${D.dias.length} ${D.dias.length===1?'dia':'dias'} no histórico.`+(D.hoje===n.day&&n.m-m>20?' O coletor está atrasado.':''):ready?'Ainda sem leitura do coletor.':'Carregando…';
- $('grid').innerHTML=L.map(r=>{const c=state(r),k=r.med.length&&r.dias>=7?Math.max(...r.med.map(x=>x.pc)):0,td=today(r),nx=r.d.find(t=>mins(t)>=n.m);return`<article class="c"><div class="hd"><div><h3>${E(r.n)}</h3><span class="sm">${q?P[r.p]+' · ':''}${r.t==='S'?'Single Pass':'Multi Pass'}</span></div><button class="star" data-f="${r.id}" aria-pressed="${fav.includes(r.id)}" aria-label="Favoritar ${E(r.n)}">${star}</button></div>
+ const card=r=>{const c=state(r),k=r.med.length&&r.dias>=7?Math.max(...r.med.map(x=>x.pc)):0,td=today(r),nx=r.d.find(t=>mins(t)>=n.m);return`<article class="c${r.t==='S'?' one':''}"><div class="hd"><div><h3>${E(r.n)}</h3>${q?`<span class="sm">${P[r.p]}</span>`:''}</div><button class="star" data-f="${r.id}" aria-pressed="${fav.includes(r.id)}" aria-label="Favoritar ${E(r.n)}">${star}</button></div>
  ${r.d.length?`<div class="chips">${r.d.map(t=>`<span class="${t===nx?'n':mins(t)<n.m?'p':''}">${T(t)}</span>`).join('')}</div>`:'<p class="sm">'+(r.dias>=7?'Sem drop em horário fixo':'Sem horário de drop conhecido ainda')+'</p>'}
- <div class="ft"><p><span class="st ${c[0]}">${c[1]}</span>${k?` · melhor taxa ${k}%`:''}${td.length?`<br>Hoje: ${td.map(x=>hm(x[0]-5)).join(', ')}`:''}</p><button class="btn" data-o="${r.id}">Ver como foi</button></div></article>`}).join('')||'<p>Nada encontrado. Tente parte do nome em inglês ou desligue os filtros.</p>'}
+ <div class="ft"><p><span class="st ${c[0]}">${c[1]}</span>${k?` · melhor taxa ${k}%`:''}${td.length?`<br>Hoje: ${td.map(x=>hm(x[0]-5)).join(', ')}`:''}</p><button class="btn" data-o="${r.id}">Ver como foi</button></div></article>`};
+ const one=L.filter(r=>r.t==='S'),mul=L.filter(r=>r.t!=='S'),sec=(h,t,a)=>a.length?`<h2>${h} <span class="sm">${t}</span></h2>${a.map(card).join('')}`:'';
+ $('grid').innerHTML=sec('Individual','Single Pass, compra separada',one)+sec('Multi Pass','em ordem alfabética',mul)||'<p>Nada encontrado. Tente parte do nome em inglês ou desligue os filtros.</p>'}
 function det(){const r=R.find(r=>r.id===S.open),d=$('dlg');if(!r){if(d.open)d.close();return}const c=state(r),l=last(r),td=today(r),pos=d.scrollTop;
  d.innerHTML=`<div class="dh"><div><h2 id="dt">${E(r.n)}</h2><span class="sm">${P[r.p]} · ${r.t==='S'?'Single Pass':'Multi Pass'}</span></div><button class="btn" data-x style="background:var(--deep2);color:#fff">Fechar</button></div><div class="db">
  <div><p class="st ${c[0]}" style="font-size:17px">${c[1]}</p>${l?`<p class="sm">Leitura de ${dm(l.at.day)} às ${hm(l.at.m)}${l.v[1]!=null?`, fila comum de ${E(l.v[1])} min`:''}</p>`:''}</div>
