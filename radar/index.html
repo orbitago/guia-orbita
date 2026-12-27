@@ -30,6 +30,8 @@ h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}.rdr{positio
 .top .sm{text-align:right;font-size:13px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}
 .tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;min-height:36px;padding:3px;font-size:13px;line-height:1.05;font-weight:500}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px}.tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--y);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.tabs span{flex:1;display:grid;place-items:center}.tabs [aria-pressed=true] svg{stroke:#1c1145}
+@media(min-width:760px){.tabs button{flex-direction:row;justify-content:center;gap:8px}.tabs span{flex:none}}
 .tabs [aria-pressed=true]{background:var(--y);color:#1c1145;font-weight:700}
 .pn{border:1.5px solid var(--y);border-radius:0 22px 0 0;background:var(--deep2);overflow:hidden}
 .nx{display:flex;align-items:baseline;gap:0 8px;padding:6px 12px 0;flex-wrap:wrap}
@@ -176,6 +178,11 @@ const R=[
 ['navi','ak',"Na'vi River Journey",'M',''],
 ['zoo','ak','Zootopia: Better Zoogether!','M','']
 ].map(([id,p,n,t,d,o='',s])=>({id,p,n,t,o,s,pub:d?d.split(' '):[],d:d?d.split(' '):[],med:[]}));
+const PI={
+mk:'<path d="M4 21V11h4v3h8v-3h4v10zM10 21v-3.500a2 2 0 0 1 4 0V21M8.500 14V8.500h7V14M3.500 11 6 6.500 8.500 11M15.500 11 18 6.500 20.500 11M8 8.500l4-6 4 6"/>',
+ep:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M5 6.500h14M5 17.500h14M12 3c-5.500 5-5.500 13 0 18M12 3c5.500 5 5.500 13 0 18"/>',
+hs:'<path d="M3.500 10.500h17V20h-17zM3.500 10.500 3 7l16.500-3.500.7 3.400zM7.500 6l2.500 3M12.500 5l2.500 3M8.500 10.500v0M7 14h10"/>',
+ak:'<path d="M12 21v-9M12 16l-3.500-3M12 14.500l3-2.500M9 21h6M7 14.500a4 4 0 0 1-2-7.300A4.500 4.500 0 0 1 12 4a4.500 4.500 0 0 1 7 3.200 4 4 0 0 1-2 7.300"/>'};
 const TD={"tron":"tronlightcyclerun","peter":"peterpansflight","space":"spacemountain","jungle":"jinglecruise","haunted":"hauntedmansion","pirates":"piratesofthecaribbean","buzz":"buzzlightyearsspacerangerspin","pooh":"themanyadventuresofwinniethepooh","mermaid":"undertheseajourneyofthelittlemermaid","small":"itsasmallworld","dumbo":"dumbotheflyingelephant","speedway":"tomorrowlandspeedway","barn":"thebarnstormer","teacups":"madteaparty","carpets":"themagiccarpetsofaladdin","philhar":"mickeysphilharmagic","laugh":"monstersinclaughfloor","tiana":"tianasbayouadventure","btmrr":"bigthundermountainrailroad","test":"testtrack","gotg":"guardiansofthegalaxycosmicrewind","soarin":"soarinacrossamerica","remy":"remysratatouilleadventure","frozen":"frozeneverafter","mission":"missionspace","sse":"spaceshipearth","land":"livingwiththelandglimmeringgreenhouses","nemo":"theseaswithnemofriends","turtle":"turtletalkwithcrush","figment":"journeyintoimaginationwithfigment","pixar":"disneyandpixarshortfilmfestival","rise":"starwarsriseoftheresistance","slinky":"slinkydogdash","tsm":"toystorymania","tot":"thetwilightzonetowerofterror","falcon":"millenniumfalconsmugglersrun","rnrc":"rocknrollercoasterstarringthemuppets","mmrr":"mickeyminniesrunawayrailway","saucers":"alienswirlingsaucers","startours":"startourstheadventurescontinue","fop":"avatarflightofpassage","everest":"expeditioneverestlegendoftheforbiddenmountain","safari":"kilimanjarosafaris","kali":"kaliriverrapids","navi":"naviriverjourney","zoo":"zootopiabetterzoogether","7dmt":"sevendwarfsminetrain"};
 const RAW='https://raw.githubusercontent.com/orbitago/guia-orbita/dados/';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -204,7 +211,7 @@ const use=()=>{for(const[id,[p,n,t]]of Object.entries(D.extras||{}))if(P[p]&&!R.
 const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.p]).includes(q):r.p===S.p)&&(!S.d||r.d.length)&&(!S.f||fav.includes(r.id))).sort((a,b)=>(b.t==='S')-(a.t==='S')||norm(a.n).localeCompare(norm(b.n)))};
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9z"/></svg>';
 function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br>Brasil ${hm(n.m+off())}`;
- $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.p}">${v}</button>`).join('');
+ $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.p}"><svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg><span>${v}</span></button>`).join('');
  const rs=R.filter(r=>r.p===S.p&&r.d.length),by={};for(const[t,r]of rs.flatMap(r=>r.d.map(t=>[mins(t),r])).sort((a,b)=>b[0]%5-a[0]%5)){const k=Object.keys(by).find(k=>Math.abs(k-t)<=4)??t;(by[k]??=[]).push({r,t})}
  const ts=Object.keys(by).map(Number).sort((a,b)=>a-b),i=ts.findIndex(t=>t>=n.m),nx=ts[i],el=$('tl');
  if(head.k!==S.p+nx){head.k=S.p+nx;S.sel=null;head.go=true}
