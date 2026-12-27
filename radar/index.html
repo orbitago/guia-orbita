@@ -132,7 +132,7 @@ const P={mk:'Magic Kingdom',ep:'EPCOT',hs:'Hollywood Studios',ak:'Animal Kingdom
 const R=[
 ['tiana','mk',"Tiana's Bayou Adventure",'M','9:47 11:47 13:47 15:47 17:47 19:47 21:47','De duas em duas horas. O último depende do fechamento: 15:47 se fecha às 18h, 19:47 se fecha às 21h ou 22h, 21:47 se fecha às 23h.'],
 ['7dmt','mk','Seven Dwarfs Mine Train','S','14:15','Um drop por dia. Abra o app às 14:14 e siga atualizando até umas 14:20. Um levantamento de 2025 também citava 18h, mas esse horário não se confirmou.'],
-['btmrr','mk','Big Thunder Mountain','M','8:47 13:47','O das 8:47 é o mais forte: traz o retorno para a manhã. O das 13:47 dura menos e o retorno fica para o meio ou o fim da tarde. Abra o app 2 minutos antes.'],
+['btmrr','mk','Big Thunder Mountain','M','8:47 13:47 16:47','O das 8:47 é o mais forte: traz o retorno para a manhã. O das 13:47 dura menos e o retorno fica para o meio ou o fim da tarde. O das 16:47 só sai quando o parque fecha tarde, com retorno à noite. Abra o app 2 minutos antes.'],
 ['tron','mk','TRON Lightcycle / Run','S','','Raro: em 2025 voltava cerca de 3 vezes por dia e quase sempre sumia em menos de 5 minutos.'],
 ['peter','mk',"Peter Pan's Flight",'M',''],
 ['space','mk','Space Mountain','M',''],
@@ -222,7 +222,7 @@ const lv=d=>d>=30?3:d>=15?2:1,FN=['','Fraco','Médio','Forte'];
 const ZG=['','M1 2 5.500 6.500 8 4 14 11M14 6.500V11H9.500','M1 8 5 4 9 8 14 5.500M10.500 4 14 5.500 12.500 9','M1 11 5.500 6 8 8.500 14 2M14 6.500V2H9.500'];
 const bars=d=>d==null?'':`<svg class="fb f${lv(d)}" viewBox="0 0 15 13" role="img" aria-label="${FN[lv(d)]}"><path d="${ZG[lv(d)]}"/></svg>`;
 // força marcada à mão (em minutos) até o histórico do coletor ter a dele
-const MAO={'7dmt':{'14:15':30},btmrr:{'8:47':30,'13:47':15}};
+const MAO={'7dmt':{'14:15':30},btmrr:{'8:47':30,'13:47':15,'16:47':25}};
 const tip=(r,t)=>r.med.find(m=>m.t===t)?.dur??MAO[r.id]?.[t.replace(/^0/,'')];
 // ícone do horário: o que aconteceu hoje, se já passou; senão, a força típica do histórico
 const ic=(r,t)=>mins(t)<now().m?bars(ev(r,mins(t))?.[3]):bars(tip(r,t));
