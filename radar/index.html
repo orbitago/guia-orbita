@@ -30,9 +30,10 @@ h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}.rdr{positio
 .top .sm{text-align:right;font-size:13px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}
 .tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;min-height:36px;padding:3px;font-size:13px;line-height:1.05;font-weight:500}
-.tabs{display:flex}.tabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 5px;font-size:12.5px;white-space:nowrap}.tabs s{display:none}
-.tabs svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tabs [aria-pressed=true] svg{stroke:#1c1145}
-@media(min-width:760px){.tabs button{flex:1 1 0;gap:8px}.tabs svg{width:20px;height:20px}.tabs s{display:inline;text-decoration:none}}
+.tabs{display:flex}.tabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 4px;font-size:12px;white-space:nowrap}.tabs s{display:none}
+.tabs .f{fill:#ffcb2e26}.tabs [aria-pressed=true] .f{fill:#fff}
+.tabs svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--y);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.tabs [aria-pressed=true] svg{stroke:#1c1145}
+@media(min-width:760px){.tabs button{flex:1 1 0;gap:8px}.tabs svg{width:24px;height:24px}.tabs s{display:inline;text-decoration:none}}
 .tabs [aria-pressed=true]{background:var(--y);color:#1c1145;font-weight:700}
 .pn{border:1.5px solid var(--y);border-radius:0 22px 0 0;background:var(--deep2);overflow:hidden}
 .nx{display:flex;align-items:baseline;gap:0 8px;padding:6px 12px 0;flex-wrap:wrap}
@@ -179,11 +180,11 @@ const R=[
 ['navi','ak',"Na'vi River Journey",'M',''],
 ['zoo','ak','Zootopia: Better Zoogether!','M','']
 ].map(([id,p,n,t,d,o='',s])=>({id,p,n,t,o,s,pub:d?d.split(' '):[],d:d?d.split(' '):[],med:[]}));
-const PI={
-mk:'<path d="M4 21V11h4v3h8v-3h4v10zM10 21v-3.500a2 2 0 0 1 4 0V21M8.500 14V8.500h7V14M3.500 11 6 6.500 8.500 11M15.500 11 18 6.500 20.500 11M8 8.500l4-6 4 6"/>',
-ep:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M5 6.500h14M5 17.500h14M12 3c-5.500 5-5.500 13 0 18M12 3c5.500 5 5.500 13 0 18"/>',
-hs:'<path d="M3.500 10.500h17V20h-17zM3.500 10.500 3 7l16.500-3.500.7 3.400zM7.500 6l2.500 3M12.500 5l2.500 3M8.500 10.500v0M7 14h10"/>',
-ak:'<path d="M12 21v-9M12 16l-3.500-3M12 14.500l3-2.500M9 21h6M7 14.500a4 4 0 0 1-2-7.300A4.500 4.500 0 0 1 12 4a4.500 4.500 0 0 1 7 3.200 4 4 0 0 1-2 7.300"/>'};
+const PI={ // class f = parte que ganha cor no parque escolhido
+mk:'<path class="f" d="M9 21V10h6v11zM3.500 21v-7.500H9V21zM15 21v-7.500h5.500V21z"/><path d="M8.200 10 12 4l3.800 6zM12 4V1.500l2.500 1L12 3.400M3 13.500 6.200 9l2.800 4M21 13.500 17.800 9 15 13M10.700 21v-3a1.300 1.300 0 0 1 2.600 0v3M12 12.500v1.200"/>',
+ep:'<circle class="f" cx="12" cy="12" r="6.300"/><path d="M6.800 8.500C3.300 11.500 1.300 14.500 2 16c1 2 6.500.8 12-2.400S23.200 6.300 22.200 4.500c-.7-1.200-3.200-.9-6.200.4M8.500 8.800c1.500-1.300 3-1.700 4.500-1.600M19.500 17v3M18 18.500h3"/>',
+hs:'<rect class="f" x="2.500" y="10" width="13" height="10" rx="1.500"/><path d="m15.500 13.500 6-3v9l-6-3"/><circle cx="6" cy="6.500" r="2.800"/><circle cx="12.300" cy="6.500" r="2.800"/><path d="M5.500 13.500h3"/>',
+ak:'<path class="f" d="M2.500 11.500C3 8 6 7.500 7 7.500c.8-2.800 3-4 5.500-4 3 0 4.500 1.800 5 3.500 2.500 0 4 2 4 4.500z"/><path d="M12 21c.3-3 .2-6-.2-9.500M12 17c-1-2.500-2.500-4-4.500-5.500M12.200 16c.8-2 2-3.300 4-4.500M5 21h14"/>'};
 const TD={"tron":"tronlightcyclerun","peter":"peterpansflight","space":"spacemountain","jungle":"jinglecruise","haunted":"hauntedmansion","pirates":"piratesofthecaribbean","buzz":"buzzlightyearsspacerangerspin","pooh":"themanyadventuresofwinniethepooh","mermaid":"undertheseajourneyofthelittlemermaid","small":"itsasmallworld","dumbo":"dumbotheflyingelephant","speedway":"tomorrowlandspeedway","barn":"thebarnstormer","teacups":"madteaparty","carpets":"themagiccarpetsofaladdin","philhar":"mickeysphilharmagic","laugh":"monstersinclaughfloor","tiana":"tianasbayouadventure","btmrr":"bigthundermountainrailroad","test":"testtrack","gotg":"guardiansofthegalaxycosmicrewind","soarin":"soarinacrossamerica","remy":"remysratatouilleadventure","frozen":"frozeneverafter","mission":"missionspace","sse":"spaceshipearth","land":"livingwiththelandglimmeringgreenhouses","nemo":"theseaswithnemofriends","turtle":"turtletalkwithcrush","figment":"journeyintoimaginationwithfigment","pixar":"disneyandpixarshortfilmfestival","rise":"starwarsriseoftheresistance","slinky":"slinkydogdash","tsm":"toystorymania","tot":"thetwilightzonetowerofterror","falcon":"millenniumfalconsmugglersrun","rnrc":"rocknrollercoasterstarringthemuppets","mmrr":"mickeyminniesrunawayrailway","saucers":"alienswirlingsaucers","startours":"startourstheadventurescontinue","fop":"avatarflightofpassage","everest":"expeditioneverestlegendoftheforbiddenmountain","safari":"kilimanjarosafaris","kali":"kaliriverrapids","navi":"naviriverjourney","zoo":"zootopiabetterzoogether","7dmt":"sevendwarfsminetrain"};
 const RAW='https://raw.githubusercontent.com/orbitago/guia-orbita/dados/';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
