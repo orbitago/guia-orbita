@@ -30,8 +30,9 @@ h1 small{display:block;font-size:13px;font-weight:500;color:#cfc6f5}.rdr{positio
 .top .sm{text-align:right;font-size:13px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}
 .tabs button{background:var(--deep2);color:#fff;border-radius:0 14px 0 0;min-height:36px;padding:3px;font-size:13px;line-height:1.05;font-weight:500}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px}.tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--y);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.tabs span{flex:1;display:grid;place-items:center}.tabs [aria-pressed=true] svg{stroke:#1c1145}
-@media(min-width:760px){.tabs button{flex-direction:row;justify-content:center;gap:8px}.tabs span{flex:none}}
+.tabs{display:flex}.tabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 5px;font-size:12.5px;white-space:nowrap}.tabs s{display:none}
+.tabs svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tabs [aria-pressed=true] svg{stroke:#1c1145}
+@media(min-width:760px){.tabs button{flex:1 1 0;gap:8px}.tabs svg{width:20px;height:20px}.tabs s{display:inline;text-decoration:none}}
 .tabs [aria-pressed=true]{background:var(--y);color:#1c1145;font-weight:700}
 .pn{border:1.5px solid var(--y);border-radius:0 22px 0 0;background:var(--deep2);overflow:hidden}
 .nx{display:flex;align-items:baseline;gap:0 8px;padding:6px 12px 0;flex-wrap:wrap}
@@ -211,7 +212,7 @@ const use=()=>{for(const[id,[p,n,t]]of Object.entries(D.extras||{}))if(P[p]&&!R.
 const list=()=>{const q=norm(S.q).trim();return R.filter(r=>(q?norm(r.n+' '+P[r.p]).includes(q):r.p===S.p)&&(!S.d||r.d.length)&&(!S.f||fav.includes(r.id))).sort((a,b)=>(b.t==='S')-(a.t==='S')||norm(a.n).localeCompare(norm(b.n)))};
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9z"/></svg>';
 function head(){const n=now();$('clock').innerHTML=`Orlando <b>${hm(n.m)}</b><br>Brasil ${hm(n.m+off())}`;
- $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.p}"><svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg><span>${v}</span></button>`).join('');
+ $('tabs').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-label="${v}" aria-pressed="${k===S.p}"><svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg><span>${v.replace(/ (Kingdom|Studios)$/,'<s> $1</s>')}</span></button>`).join('');
  const rs=R.filter(r=>r.p===S.p&&r.d.length),by={};for(const[t,r]of rs.flatMap(r=>r.d.map(t=>[mins(t),r])).sort((a,b)=>b[0]%5-a[0]%5)){const k=Object.keys(by).find(k=>Math.abs(k-t)<=4)??t;(by[k]??=[]).push({r,t})}
  const ts=Object.keys(by).map(Number).sort((a,b)=>a-b),i=ts.findIndex(t=>t>=n.m),nx=ts[i],el=$('tl');
  if(head.k!==S.p+nx){head.k=S.p+nx;S.sel=null;head.go=true}
